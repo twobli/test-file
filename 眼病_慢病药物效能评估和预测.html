@@ -259,6 +259,14 @@ td.df{color:var(--flat)}
   .choice-list { display:grid; gap:5px; max-height:205px; overflow:auto; padding:8px; border:1px solid var(--line-2); border-radius:8px }
   .choice-list label { display:flex; align-items:center; gap:8px; padding:4px; margin:0; cursor:pointer }
   .choice-list input { flex:none; accent-color:#a4520a }
+  .drug-traits-field { border:1px solid var(--line-2); border-radius:8px; background:var(--surface); overflow:hidden }
+  .drug-context-info { padding:10px 12px; color:var(--ink-2); background:var(--surface-2); font-size:12px; line-height:1.55 }
+  .drug-context-info ul { padding:0; margin:4px 0 0; list-style:none }
+  .drug-context-info li + li { margin-top:5px }
+  .input-grid .drug-traits-field textarea { display:block; min-height:85px; border-width:1px 0 0; border-radius:0 }
+  .drug-traits-field textarea:focus-visible { outline:2px solid var(--accent); outline-offset:-2px }
+  #drug-traits-submitted { min-width:0; white-space:pre-wrap; overflow-wrap:anywhere }
+  .drug-review-result { background:var(--accent-soft); border-bottom:0 }
 </style>
 
 <div class="frame" id="app" data-mode="pre">
@@ -314,7 +322,17 @@ td.df{color:var(--flat)}
             <div class="input-grid">
               <div class="field">
                 <label for="patient-traits">患者体质特征<i>必填</i></label>
-                <textarea id="patient-traits" rows="3" required placeholder="例如体重、基础疾病、过敏史"></textarea>
+                <div class="drug-traits-field">
+                  <div class="drug-context-info" id="drug-context-info">
+                    <strong>用药前需要告诉医生的情况举例</strong>
+                    <ul id="drug-review-examples">
+                      <li><strong>阿柏西普</strong> · 如果有青光眼、眼压控制不好，尤其是最近测到 30 mmHg 或更高，请写下眼压数值，让医生在注射前复核。</li>
+                      <li><strong>康柏西普</strong> · 如果正在怀孕或哺乳，请写明孕周或哺乳情况，用药前由医生评估。</li>
+                      <li><strong>雷珠单抗</strong> · 如果以前中过风（脑卒中），或被医生诊断过短暂性脑缺血发作，请写下大概时间，用药前由医生评估。</li>
+                    </ul>
+                  </div>
+                  <textarea id="patient-traits" rows="3" maxlength="2000" required aria-describedby="drug-context-info" placeholder="请按实际情况填写，例如「有青光眼，最近眼压 32 mmHg」「目前怀孕12周」「两年前中过风」。没有上述情况或不清楚，也可以写明。"></textarea>
+                </div>
               </div>
               <fieldset class="field choice-field">
                 <legend>既往用药历史<i>必填，单选</i></legend>
@@ -500,6 +518,8 @@ td.df{color:var(--flat)}
           <div class="arow"><span class="tag">药物适配度</span><p><b>方案建议：将阿柏西普列入医生复核的候选方案。</b>先核对既往是否用过该药、疗效如何，以及是否出现过敏或不良反应。若已有疗效欠佳或不耐受记录，转入备选方案评估。</p></div>
           <div class="arow"><span class="tag">预测疗效差异</span><p><b>随访重点：分别记录渗出、出血与分期。</b>演示结果显示硬性渗出灶由 63 处降至 5 处，出血及微血管瘤由 38 处降至 23 处，DR 分期仍为 PDR。复查时逐项对照，并记录黄斑水肿是否仍存在。</p></div>
           <div class="arow"><span class="tag">潜在风险</span><p><b>重新评估条件：复查发现出血增多、黄斑水肿加重、视力下降或分期进展。</b>出现任一情况时，建议由医生复核治疗前后影像和实际用药记录，再决定是否调整方案。</p></div>
+          <div class="arow"><span class="tag">患者体质特征</span><p id="drug-traits-submitted"></p></div>
+          <div class="arow drug-review-result"><span class="tag">用药复核</span><p id="drug-review-summary"></p></div>
         </div>
 
         <div class="advice only-post">
@@ -635,6 +655,46 @@ td.df{color:var(--flat)}
   });
   const patientTraits = document.getElementById('patient-traits');
   patientTraits.addEventListener('input', () => patientTraits.setCustomValidity(''));
+
+  // The prototype recognizes the form's example phrases to demonstrate the review response.
+  function demoMedicationReviewMatches(text) {
+    const clauses = text.normalize('NFKC').split(/[\n，,。!！?？;；]+|(?<!\d)\.|\.(?!\d)/)
+      .map(clause => clause.replace(/\s+/g, ''));
+    const matches = [];
+
+    if (clauses.some(clause => /^(?:我|患者)?(?:有|患有|已确诊为?|确诊为?)?青光眼(?:病史)?$/.test(clause))) {
+      const pressure = clauses.map(clause => /^(?:最近|目前)?(?:测得的?)?眼压(?:为|是|:)?(\d+(?:\.\d+)?)mmhg$/i.exec(clause)).find(Boolean);
+      const detail = pressure ? `有青光眼，填写的眼压为 ${pressure[1]} mmHg` : '有青光眼，请核实最近的眼压';
+      matches.push({ drug: '阿柏西普', items: [detail] });
+    }
+
+    const pregnancy = /^(?:我|患者)?(?:目前|现在|现|已经|已|正在)?(?:怀孕|妊娠)(?:中|\d{1,2}(?:周|个月)(?:\+\d天?)?)?$/;
+    const breastfeeding = /^(?:我|患者)?(?:目前|现在|正在|仍在|在|处于)?哺乳(?:中|期)?$/;
+    const conberceptItems = [];
+    if (clauses.some(clause => pregnancy.test(clause))) conberceptItems.push('正在怀孕');
+    if (clauses.some(clause => breastfeeding.test(clause))) conberceptItems.push('正在哺乳');
+    if (conberceptItems.length) matches.push({ drug: '康柏西普', items: conberceptItems });
+
+    const stroke = /^(?:我|患者)?(?:以前|之前|既往|曾经|曾|\d{1,4}(?:年|个月|月)前|[一二两三四五六七八九十]+年前)?(?:得过|有|患过|确诊过|被诊断过)?(?:中风|中过风|脑卒中|短暂性脑缺血发作)(?:病史)?$/;
+    const strokeHistory = clauses.filter(clause => stroke.test(clause));
+    const ranibizumabItems = [];
+    if (strokeHistory.some(clause => /中风|中过风|脑卒中/.test(clause))) ranibizumabItems.push('中风病史');
+    if (strokeHistory.some(clause => clause.includes('短暂性脑缺血发作'))) ranibizumabItems.push('短暂性脑缺血发作病史');
+    if (ranibizumabItems.length) matches.push({ drug: '雷珠单抗', items: ranibizumabItems });
+    return matches;
+  }
+
+  function renderMedicationReview(traits, selectedDrug) {
+    document.getElementById('drug-traits-submitted').textContent = traits;
+    const summary = document.getElementById('drug-review-summary');
+    const matchText = demoMedicationReviewMatches(traits).map(({drug, items}) => {
+      const details = selectedDrug.startsWith(drug) ? ['本次所选药物', ...items] : items;
+      return `${drug}（${details.join('，')}）`;
+    }).join('、');
+    summary.textContent = matchText
+      ? `根据本次填写，原型提示请医生核对${matchText}，并结合实际治疗方案评估用药。`
+      : '本次填写未匹配到原型的示例提示。请将以上情况提供给医生复核。';
+  }
   document.querySelectorAll('#tt, #dg').forEach(group => {
     group.addEventListener('change', () => { error.textContent = ''; });
   });
@@ -655,7 +715,7 @@ td.df{color:var(--flat)}
     if (patientFields.some(field => !field.reportValidity())) return;
     const post = app.dataset.mode === 'post';
     if (!post) {
-      patientTraits.setCustomValidity(patientTraits.value.trim() ? '' : '请输入患者体质特征。');
+      patientTraits.setCustomValidity(patientTraits.value.trim() ? '' : '请填写患者体质特征，无上述情况或不清楚时可如实注明。');
       if (!patientTraits.reportValidity() || !medicationHistory.querySelector('input').reportValidity()) return;
     }
     const treatment = document.querySelector('#tt input:checked')?.value;
@@ -692,6 +752,7 @@ td.df{color:var(--flat)}
     error.textContent = '';
     document.getElementById('submission-summary').textContent =
       `本次输入：${imageType.value} · ${eyeCount.value === 'both' ? '双眼' : singleEye.value} · ${post ? `随访 ${days} 天` : `预测 ${predictionStart.value} 至 ${predictionEnd.value}`}。治疗手段：${treatment}。药物：${drug}。下方为固定演示结果。`;
+    if (!post) renderMedicationReview(patientTraits.value, drug);
     clearAll();
     items.forEach(function(el){ el.className='pstep'; });
     bar.style.strokeDashoffset=CIRC; pct.textContent='0%'; msg.textContent=msgs[0];

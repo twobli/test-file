@@ -117,6 +117,14 @@
     .summary-item span { display:block; color:#7b8ba0; font-size:12px; }
     .detail-body { padding:18px 20px 24px; }
     .detail-actions { display:flex; gap:10px; align-items:center; }
+    .public-eye-table { min-width:600px; }
+    .public-eye-stages { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .public-eye-stage { padding:16px; border:1px solid var(--line); border-radius:6px; background:#fbfdff; line-height:1.65; }
+    .public-eye-stage h3 { margin:0; color:#263a57; font-size:15px; }
+    .public-eye-stage ul { margin:8px 0; padding-left:20px; color:#354963; }
+    .public-eye-stage li + li { margin-top:4px; }
+    .public-eye-stage p { margin:10px 0 0; padding-top:8px; border-top:1px solid var(--line); color:#4d607a; }
+    @media (max-width:700px) { .public-eye-stages { grid-template-columns:1fr; } }
     .drawer-actions { flex:0 0 auto; display:flex; justify-content:flex-end; gap:10px; margin:0 -24px; padding:14px 24px; border-top:1px solid var(--line); background:#fff; box-shadow:0 -8px 18px rgba(27,51,83,.06); }
     .modal-actions { display:flex; justify-content:flex-end; gap:10px; margin-top:20px; }
     .approval-detail { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:15px; }
@@ -1390,7 +1398,7 @@
         max-width: 100vw;
       }
     }
-  
+
     /* ===== 合并模块：标准管理（原「标准体系-数据标准管理」） ===== */
     #standardSystemPage { background: var(--bg); }
     #standardSystemPage .app-shell { min-height: auto; display: block; }
@@ -1399,7 +1407,66 @@
     #standardSystemPage .toast { right: auto; bottom: auto; max-width: none; }
     #standardSystemPage .breadcrumb { margin-bottom: 0; }
     #standardSystemPage .error-text { min-height: 0; }
-  </style>
+    .graph-knowledge-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px }
+  .graph-knowledge-card { padding:18px;border:1px solid var(--line-soft);border-radius:10px;display:flex;flex-direction:column;gap:10px }
+  .graph-knowledge-card h3,.graph-knowledge-card p { margin:0 }
+  .graph-knowledge-preview { line-height:1.7;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden }
+  .graph-knowledge-card .btn { align-self:flex-end;margin-top:auto }
+  .graph-knowledge-text { white-space:pre-wrap;line-height:1.9;font-size:15px }
+  @media(max-width:1000px){.graph-knowledge-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:600px){.graph-knowledge-grid{grid-template-columns:1fr}}
+  .graph-knowledge-badge { display:block;width:fit-content;padding:4px 9px;background:#eaf3ff;color:#1769d2;border-radius:3px;font-size:12px }
+  .graph-knowledge-tags { display:flex;gap:6px;flex-wrap:wrap }
+  .graph-knowledge-tags span { padding:4px 8px;border:1px solid #e1e7f0;background:#f5f7fa;border-radius:4px;font-size:12px;color:#61718b }
+  .graph-knowledge-footer { display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;color:#61718b;font-size:12px }
+  .graph-knowledge-card { box-shadow:0 2px 8px #162d5010;gap:12px }
+  .graph-knowledge-card h3 { font-size:18px }
+  .graph-knowledge-card .sub { font-size:12px;color:#8592a8 }
+  .graph-knowledge-card strong { font-size:14px }
+  .graph-knowledge-preview { font-size:13px;color:#526581 }
+  .graph-knowledge-intro { background:#f5f7fb;padding:12px 16px;border-radius:5px;color:#61718b;line-height:1.8 }
+  .graph-knowledge-intro h4 { margin:0 0 12px;font-size:16px;color:#253b59 }
+  .graph-knowledge-intro p { margin:0 0 12px }
+  .graph-knowledge-intro p:last-child { margin-bottom:0 }
+  .graph-resources-card { padding:0 20px;margin:16px 0;border:1px solid #e0e6ef;border-radius:7px }
+  .graph-resource-section { padding:20px 0;margin:0 }
+  .graph-resource-section + .graph-resource-section { border-top:1px solid #e0e6ef }
+  .graph-resource-section h4 { margin:12px 0 8px;font-size:15px;line-height:1.6;overflow-wrap:anywhere }
+  .graph-resource-section .sub { font-size:12px;color:#8390a3 }
+  .graph-resource-section .graph-knowledge-text { font-size:14px;color:#526581 }
+  .graph-resource-section > strong { font-size:13px;color:#526581 }
+  #drawerBody > .graph-knowledge-badge { margin-top:20px }
+  #graphKnowledgePanel label{display:block;font-size:13px;margin:12px 0}
+  #graphKnowledgePanel input,#graphKnowledgePanel textarea,#graphKnowledgePanel select{display:block;width:100%;box-sizing:border-box;padding:10px;border:1px solid #d8e1ef;border-radius:6px;margin-top:7px;font:inherit}
+  .graph-material-group{border:1px solid #dfe6f0;border-radius:8px;padding:16px;margin:14px 0}
+  .graph-material-row{border-top:1px solid #e8edf5;padding:8px 0 16px}
+  #standardDetailDrawer.graph-detail-view .drawer-foot button[onclick="closeStandardDetail()"],
+  #standardDetailDrawer.graph-detail-view .drawer-foot button[onclick="copyClausesText()"] { display:none !important; }
+  .graph-detail-nav:not([hidden]) { display:flex;gap:8px;padding:10px 20px;border-bottom:1px solid var(--line-soft);flex-shrink:0 }
+  .graph-detail-nav [aria-pressed="true"] { background:#eaf3ff;border-color:#a9ceff;color:#075fc7;font-weight:700 }
+  .graph-schema { display:grid;gap:18px;color:var(--text);font-size:14px;line-height:1.65 }
+  .graph-schema > section,.graph-schema > details { padding:16px;border:1px solid var(--line-soft);border-radius:10px;min-width:0 }
+  .graph-schema h3,.graph-schema h4,.graph-schema p { margin:0 }
+  .graph-schema h3 { font-size:18px }
+  .graph-schema h4 { font-size:15px;margin-bottom:8px }
+  .graph-schema h3 + p,.graph-schema p + p { margin-top:8px }
+  .graph-schema ul { margin:8px 0 0;padding-left:20px }
+  .graph-schema .graph-schema-table { overflow-x:auto }
+  .graph-schema table { width:100%;min-width:460px;border-collapse:collapse }
+  .graph-schema th,.graph-schema td { padding:8px 10px;border-bottom:1px solid var(--line-soft);vertical-align:top;text-align:left }
+  .graph-schema th { background:#f5f8fd;white-space:nowrap }
+  .graph-schema td code { color:#075fc7;overflow-wrap:anywhere }
+  .graph-schema .graph-schema-fields { display:flex;flex-wrap:wrap;gap:4px 12px }
+  .graph-schema summary { cursor:pointer;font-weight:700 }
+  .graph-schema pre { overflow:auto;max-height:380px;margin:12px 0;padding:12px;background:#f5f8fd;border-radius:6px;font-size:12px }
+  @media(max-width:600px) {
+    .graph-detail-nav:not([hidden]) { padding-inline:12px }
+    .graph-schema > section,.graph-schema > details { padding:12px }
+    .graph-schema table { min-width:0;table-layout:fixed }
+    .graph-schema th,.graph-schema td { padding:7px 5px;white-space:normal;overflow-wrap:anywhere }
+    .graph-schema th:first-child { width:24% }
+  }
+</style>
 </head>
 <body>
   <header class="topbar">
@@ -1438,7 +1505,7 @@
       <section class="page-head">
         <div class="page-title">
           <h1>数据标准体系管理</h1>
-          <p>覆盖生命医学主题库下的数据采集、疾病分类与病灶数据集、图像质量评价等标准的管理与发布</p>
+          <p>覆盖生命医学主题库下的数据采集、疾病分类与病灶数据集、图像质量评价、知识图谱Schema等标准的管理与发布</p>
         </div>
         <div class="head-actions">
           <button class="btn" type="button" onclick="resetFilters()">↺ 重置筛选</button>
@@ -1468,7 +1535,7 @@
           <div class="metric-info">
             <h4>专业分类</h4>
             <div class="val" id="metricGroups">3</div>
-            <div class="sub-tip">采集/分类病灶/图像质量</div>
+            <div class="sub-tip">采集/分类病灶/图像质量/知识图谱</div>
           </div>
           <div class="metric-icon">🧬</div>
         </div>
@@ -1566,6 +1633,10 @@
       </div>
       <button class="btn text" type="button" onclick="closeStandardDetail()">✕ 关闭</button>
     </div>
+    <nav class="graph-detail-nav" id="graphDetailNav" aria-label="知识图谱标准详情" hidden>
+      <button class="btn btn-sm" id="graphKnowledgeViewButton" type="button" aria-controls="drawerBody" aria-pressed="true">知识要素</button>
+      <button class="btn btn-sm" id="graphSchemaViewButton" type="button" aria-controls="drawerBody" aria-pressed="false">Schema 标准</button>
+    </nav>
     <div class="drawer-body" id="drawerBody"></div>
     <div class="drawer-foot">
       <button class="btn" type="button" onclick="closeStandardDetail()">关闭</button>
@@ -1609,6 +1680,7 @@
           <div class="form-row full">
             <label class="required" for="standardGroup">所属分类</label>
             <select id="standardGroup" name="standardGroup"></select>
+            <label id="graphTypeField" hidden>图谱类型<select id="graphTypeSelect"></select></label>
             <div class="error-text" data-error-for="standardGroup"></div>
           </div>
           <div class="form-row">
@@ -1635,6 +1707,12 @@
         </div>
       </section>
 
+      <section id="graphKnowledgePanel" hidden>
+        <label>知识要素<select id="graphElementSelect"></select></label>
+        <p>逐项填写简短标准介绍，并确认六类来源类型的概念说明。</p>
+        <p id="graphFormError" role="alert" style="color:#c33"></p>
+        <div id="graphElementEditor"></div>
+      </section>
       <!-- 步骤2：条款与质控配置面板 -->
       <section id="standardClausesPanel" hidden>
         <div class="panel-title">
@@ -1713,6 +1791,46 @@
       oct:{label:'OCT 影像图片标准化',short:'OCT 影像',prefix:'OCT',type:'影像数据',reference:'REF-OCT-IMG'},
       record:{label:'病例数据标准化',short:'病例数据',prefix:'RECORD',type:'病例数据',reference:'REF-CASE-DATA'},
       other:{label:'其他类型影像数据标准化',short:'其他影像',prefix:'OTHER',type:'影像数据',reference:'REF-OTHER-IMG'}
+    };
+    const PUBLIC_EYE_STANDARD = {
+      category:'public-eye',
+      id:'STD-PUBLIC-001',
+      code:'YB-BZH-PUBLIC-001',
+      label:'公开眼科数据集采集标准化',
+      name:'公开眼科数据集采集与融合规范',
+      scope:'公开眼科影像、结构化标签及任务元数据',
+      reference:'需规第 16 项 · 公开眼科数据集采集',
+      stages:[
+        {
+          title:'数据获取与产权确认',
+          requirements:['核查各数据集的公开来源和版权许可，确认数据共享和再利用符合授权要求。'],
+          records:'来源与版权许可核查记录'
+        },
+        {
+          title:'数据下载与格式转换',
+          requirements:['从官方发布渠道或公开平台获取完整数据集。','将 JPEG、MAT、NPY、CSV 等源数据转换为项目统一的标准格式。'],
+          records:'下载清单、原始格式与转换结果'
+        },
+        {
+          title:'数据再加工与价值提取',
+          requirements:[
+            '清洗数据并重组结构，统一图像分辨率、标签映射和任务维度。',
+            '按临床分类标准整合病种标签，建立病种、任务和模态之间的统一映射。',
+            '开展特征统计和模态互补性分析，提取潜在数据价值。',
+            '对部分未标注或弱标注的数据集，使用自研模型补全标注并修正不一致项。'
+          ],
+          records:'清洗与标签映射记录、特征统计及标注修正结果'
+        },
+        {
+          title:'与自采数据的对齐融合',
+          requirements:[
+            '对齐自采与公开数据的编码体系、模态命名和任务标签。',
+            '建立跨数据源的统一病例索引。',
+            '汇入统一的多模态数据资源库，支持多任务、多场景应用。'
+          ],
+          records:'编码对齐表、跨数据源病例索引及入库记录'
+        }
+      ]
     };
     const RULE_DEFINITIONS={
       fundus:{
@@ -1943,16 +2061,46 @@
     function makeStandardId(category){ const prefix=STANDARDIZATION_CATEGORIES[category]?.prefix||'DATA'; const max=standards.reduce((num,item)=>item.category===category?Math.max(num,Number(item.id.match(/-(\d+)$/)?.[1]||0)):num,0)+1; const sequence=String(max).padStart(3,'0'); return {id:`STD-${prefix}-${sequence}`,code:`YB-BZH-${prefix}-${sequence}`}; }
     function makeApprovalId(){ const date=nowText().slice(0,10).replaceAll('-',''); const max=approvals.reduce((num,item)=>item.id.includes(`APR-${date}-`)?Math.max(num,Number(item.id.slice(-3))):num,0)+1; return `APR-${date}-${String(max).padStart(3,'0')}`; }
     function appendHistory(standardId,action,detail=''){ standardHistory.unshift({id:`H-${Date.now()}-${standardHistory.length+1}`,standardId,action,detail,actor:state.role==='manager'?'标准管理员':'审批人',createdAt:nowText()}); }
-    function setCategory(category){ if(!STANDARDIZATION_CATEGORIES[category]) return false; state.category=category; state.standardFilter.category=category; renderStandards(); return true; }
+    function setCategory(category){ if(!STANDARDIZATION_CATEGORIES[category]&&category!==PUBLIC_EYE_STANDARD.category) return false; state.category=category; if(category!==PUBLIC_EYE_STANDARD.category) state.standardFilter.category=category; renderStandards(); return true; }
     function filteredStandards(){ const keyword=state.standardFilter.keyword.trim().toLowerCase(); return standards.filter(standard=>{ const categoryOk=state.standardFilter.category==='all'||standard.category===state.standardFilter.category; const statusOk=state.standardFilter.status==='all'||standard.status===state.standardFilter.status; const keywordOk=!keyword||[standard.code,standard.name,standard.referenceCode,standard.owner,standard.steward].some(value=>String(value).toLowerCase().includes(keyword)); return categoryOk&&statusOk&&keywordOk; }); }
     function actionButton(action,standard){ const labels={update:'更新',submit:'提交审批',publish:'发布',offline:'下线'}; const attrs={update:'data-edit-standard',submit:'data-submit-standard',publish:'data-publish-standard',offline:'data-offline-standard'}; return `<button class="link-button" type="button" ${attrs[action]}="${escapeHtml(standard.id)}">${labels[action]}</button>`; }
-    function renderCategoryTabs(){ return `<div class="tabs" role="tablist" aria-label="标准化类型">${Object.entries(STANDARDIZATION_CATEGORIES).map(([key,item])=>`<button class="category-tab ${key===state.category?'active':''}" type="button" role="tab" aria-selected="${key===state.category}" data-category="${key}">${escapeHtml(item.label)}</button>`).join('')}</div><div class="category-summary"><span><strong>${escapeHtml(STANDARDIZATION_CATEGORIES[state.category].label)}</strong>　按标准属性与四个加工阶段进行配置。</span></div>`; }
+    function renderCategoryTabs(){
+      const categories = [...Object.entries(STANDARDIZATION_CATEGORIES), [PUBLIC_EYE_STANDARD.category, PUBLIC_EYE_STANDARD]];
+      const current = state.category === PUBLIC_EYE_STANDARD.category ? PUBLIC_EYE_STANDARD : STANDARDIZATION_CATEGORIES[state.category];
+      const summary = current === PUBLIC_EYE_STANDARD ? '按需规展示公开数据集的采集、加工与融合要求。' : '按标准属性与四个加工阶段进行配置。';
+      return `<div class="tabs" role="tablist" aria-label="标准化类型">${categories.map(([key,item])=>`<button class="category-tab ${key===state.category?'active':''}" type="button" role="tab" aria-selected="${key===state.category}" data-category="${key}">${escapeHtml(item.label)}</button>`).join('')}</div><div class="category-summary"><span><strong>${escapeHtml(current.label)}</strong>　${summary}</span></div>`;
+    }
+    function renderPublicEyeStandardList(host){
+      const standard = PUBLIC_EYE_STANDARD;
+      host.innerHTML = `${renderCategoryTabs()}
+        <div class="table-scroll"><table class="data-table public-eye-table">
+          <thead><tr><th scope="col">标准编码</th><th scope="col">标准名称</th><th scope="col">适用数据</th><th scope="col">需规依据</th></tr></thead>
+          <tbody><tr><td>${standard.code}</td><td><button class="link-button standard-name-link" type="button" data-standard-detail="${standard.id}">${standard.name}</button></td><td>${standard.scope}</td><td>${standard.reference}</td></tr></tbody>
+        </table></div>`;
+      host.querySelector('[data-standard-detail]').addEventListener('click',()=>openRuleDetail(standard.id));
+    }
+    function renderPublicEyeStandardDetail(host){
+      const standard = PUBLIC_EYE_STANDARD;
+      host.innerHTML = `<div class="detail-header">
+        <button class="secondary" type="button" data-back-standards>返回标准列表</button>
+        <div class="detail-header-top"><div><div class="breadcrumb">${standard.label} / 标准详情</div>
+        <h2 class="detail-title">${standard.name}</h2><div class="page-note">${standard.code} · ${standard.reference}</div></div></div>
+      </div><div class="detail-body">
+        <p class="page-note">适用数据为${standard.scope}。采集和处理过程保留来源及加工记录，便于公开数据汇入自建资源库后追溯。</p>
+        <div class="public-eye-stages">${standard.stages.map((stage,index)=>`<section class="public-eye-stage">
+          <h3>${index+1}. ${stage.title}</h3><ul>${stage.requirements.map(requirement=>`<li>${requirement}</li>`).join('')}</ul>
+          <p><strong>留存记录</strong>　${stage.records}</p>
+        </section>`).join('')}</div>
+      </div>`;
+      host.querySelector('[data-back-standards]').addEventListener('click',backToStandardsList);
+    }
     function renderStandards(){
       const host=document.getElementById('standardsContent'); if(!host) return;
+      if(state.standardDetailId===PUBLIC_EYE_STANDARD.id){ renderPublicEyeStandardDetail(host); return; }
       if(state.standardDetailId){ renderRuleDetail(); return; }
+      if(state.category===PUBLIC_EYE_STANDARD.category){ renderPublicEyeStandardList(host); return; }
       host.innerHTML=`${renderCategoryTabs()}<div class="toolbar"><input id="standardSearch" type="search" placeholder="搜索标准编码、名称或参考编码" value="${escapeHtml(state.standardFilter.keyword)}" aria-label="搜索标准"><select id="standardCategoryFilter" aria-label="数据分类筛选"><option value="all">全部数据分类</option>${Object.entries(STANDARDIZATION_CATEGORIES).map(([key,item])=>`<option value="${key}" ${state.standardFilter.category===key?'selected':''}>${escapeHtml(item.label)}</option>`).join('')}</select><select id="standardStatusFilter" aria-label="状态筛选"><option value="all">全部</option>${['待发布','已发布','已下线'].map(status=>`<option value="${status}" ${state.standardFilter.status===status?'selected':''}>${status}</option>`).join('')}</select>${state.role==='manager'?'<button id="importStandardButton" class="secondary" type="button">导入</button><button id="exportStandardButton" class="secondary" type="button">导出</button><button id="createStandardButton" class="primary" type="button">新建标准</button>':''}</div><div class="table-scroll"><table class="data-table"><thead><tr><th>标准编码</th><th>标准名称</th><th>数据分类</th><th>数据类型</th><th>引用参考数据编码</th><th>标准制定人</th><th>标准管理人</th><th>创建人</th><th>更新日期</th><th>状态</th><th>操作</th></tr></thead><tbody id="standardsTableBody"></tbody></table></div>`;
       renderStandardsTable();
-      host.querySelectorAll('[data-category]').forEach(button=>button.addEventListener('click',()=>setCategory(button.dataset.category)));
       document.getElementById('standardSearch')?.addEventListener('input',event=>{state.standardFilter.keyword=event.target.value;renderStandardsTable();});
       document.getElementById('standardCategoryFilter')?.addEventListener('change',event=>{state.standardFilter.category=event.target.value; if(event.target.value!=='all') state.category=event.target.value; renderStandards();});
       document.getElementById('standardStatusFilter')?.addEventListener('change',event=>{state.standardFilter.status=event.target.value;renderStandardsTable();});
@@ -2032,7 +2180,7 @@
       contextRoot?.querySelectorAll('[data-stage-config]').forEach(button=>button.classList.toggle('active',button.dataset.stageConfig===stageKey));
       return true;
     }
-    function openRuleDetail(standardId){ if(!findStandard(standardId)) return false; state.standardDetailId=standardId; state.activeStage='base'; renderStandards(); return true; }
+    function openRuleDetail(standardId){ if(standardId!==PUBLIC_EYE_STANDARD.id&&!findStandard(standardId)) return false; state.standardDetailId=standardId; state.activeStage='base'; renderStandards(); return true; }
     function backToStandardsList(){ state.standardDetailId=null; state.activeStage='base'; renderStandards(); return true; }
     function saveRuleDetail(){ const standard=findStandard(state.standardDetailId); if(!standard||state.role!=='manager') return false; updateVisibleStageConfig(standard,document.getElementById('standardsContent')); standard.updatedAt=nowText(); standard.stageRules=stageRulesFromConfigs(standard.stageConfigs); appendHistory(standard.id,'保存规则配置','更新四阶段标准化规则'); showToast('规则配置已保存'); renderRuleDetail(); return true; }
     function detailValueField(label,value){ const text=String(value??'').trim(); return `<div class="field"><label>${escapeHtml(label)}</label><div class="detail-value">${escapeHtml(text||'—')}</div></div>`; }
@@ -2084,6 +2232,10 @@
     function confirmDiscard(){ document.getElementById('discardChangesDialog').classList.remove('show'); document.getElementById('discardChangesDialog').setAttribute('aria-hidden','true'); if(state.pendingClose==='standard') closeStandardDrawer(); }
     document.getElementById('mobileMenuButton')?.addEventListener('click',()=>{ const open=document.body.classList.toggle('sidebar-open'); document.getElementById('mobileMenuButton').setAttribute('aria-expanded',String(open)); });
     document.querySelectorAll('aside[aria-label="数据管理导航"] [data-page]').forEach(button=>button.addEventListener('click',()=>navigate(button.dataset.page)));
+    document.getElementById('standardsContent').addEventListener('click',event=>{
+      const tab = event.target.closest('.category-tab');
+      if(tab) setCategory(tab.dataset.category);
+    });
     document.getElementById('roleSwitcher')?.addEventListener('change',event=>{ state.role=event.target.value; renderStandards(); renderApprovals(); });
     document.getElementById('drawerBackdrop')?.addEventListener('click',requestCloseStandardDrawer);
     document.getElementById('standardDrawer')?.querySelector('[data-close-drawer]')?.addEventListener('click',requestCloseStandardDrawer);
@@ -2094,11 +2246,12 @@
     document.addEventListener('keydown',event=>{ if(event.key!=='Escape') return; if(document.getElementById('discardChangesDialog')?.classList.contains('show')) return; if(document.getElementById('approvalDrawer')?.classList.contains('show')) closeApprovalDrawer(); else if(document.getElementById('standardDrawer')?.classList.contains('show')) requestCloseStandardDrawer(); else document.body?.classList?.remove('sidebar-open'); });
     renderStandards();
   </script>
+  <script src="assets/knowledge-graph-schema.js"></script>
   <script>
 
     // 覆盖生命医学主题库下眼病/慢病数据标准体系的 9 项标准
-    
-    
+
+
     // 条款类型与自适应字段配置：严格按专业分类分别定义，各司其职
     const CLAUSE_TYPE_CONFIG = {
       // 1. 数据采集类规范
@@ -3550,6 +3703,446 @@
       ...standardItems.filter(item => item.domain === '生命医学主题库')
     );
 
+    standardItems.push(...[
+  {
+    "id": "STD-MED-10",
+    "code": "STD-MED-10",
+    "domain": "生命医学主题库",
+    "system": "眼病/慢病数据标准体系",
+    "group": "眼病/慢病知识图谱Schema标准",
+    "title": "眼病/慢病疾病知识图谱标准",
+    "status": "已发布",
+    "version": "V1.0",
+    "owner": "生命科学数据标准组",
+    "desc": "围绕病因、症状、就医、治疗、预后、日常等知识要素，规范正文内容及来源类型说明。",
+    "dimensions": [
+      "病因",
+      "症状",
+      "就医",
+      "治疗",
+      "预后",
+      "日常"
+    ],
+    "clauses": [
+      {
+        "type": "病因",
+        "content": "定义疾病成因与相关因素，统一实体属性及关联表达。",
+        "parameter": "名称、标识、属性与关系定义",
+        "unit": "Schema字段与关系规范",
+        "method": "字段完整性与关系一致性核验"
+      },
+      {
+        "type": "症状",
+        "content": "定义症状表现及对应疾病关联，统一实体属性及关联表达。",
+        "parameter": "名称、标识、属性与关系定义",
+        "unit": "Schema字段与关系规范",
+        "method": "字段完整性与关系一致性核验"
+      },
+      {
+        "type": "就医",
+        "content": "定义就医科室、就诊场景与转诊关联，统一实体属性及关联表达。",
+        "parameter": "名称、标识、属性与关系定义",
+        "unit": "Schema字段与关系规范",
+        "method": "字段完整性与关系一致性核验"
+      },
+      {
+        "type": "治疗",
+        "content": "定义治疗方式与疾病的关联，统一实体属性及关联表达。",
+        "parameter": "名称、标识、属性与关系定义",
+        "unit": "Schema字段与关系规范",
+        "method": "字段完整性与关系一致性核验"
+      },
+      {
+        "type": "预后",
+        "content": "定义预后描述与影响因素，统一实体属性及关联表达。",
+        "parameter": "名称、标识、属性与关系定义",
+        "unit": "Schema字段与关系规范",
+        "method": "字段完整性与关系一致性核验"
+      },
+      {
+        "type": "日常",
+        "content": "定义日常管理、生活方式及随访关联，统一实体属性及关联表达。",
+        "parameter": "名称、标识、属性与关系定义",
+        "unit": "Schema字段与关系规范",
+        "method": "字段完整性与关系一致性核验"
+      },
+      {
+        "type": "医学资源来源",
+        "content": "利用临床指南、临床路径、临床数据、药品说明书、医学书籍和医学文献等高质量医学资源，记录来源名称、版本及对应知识条目。",
+        "parameter": "资源类型、来源标识、版本、引用位置",
+        "unit": "来源追溯规范",
+        "method": "知识条目与来源核对"
+      },
+      {
+        "type": "Schema构建",
+        "content": "以疾病知识要素为核心，定义实体、属性与关系，并保留来源引用。",
+        "parameter": "实体类型、属性类型、关系起点与终点",
+        "unit": "知识图谱Schema",
+        "method": "Schema结构及关联规则校验"
+      }
+    ],
+    "scope": "眼病/慢病疾病知识图谱的构建、维护与校验",
+    "output": "疾病实体、属性及关系定义，医学资源来源引用和Schema校验规则",
+    "source": "生命医学主题库 / 眼病/慢病数据标准体系 / 眼病/慢病知识图谱Schema标准"
+  },
+  {
+    "id": "STD-MED-11",
+    "code": "STD-MED-11",
+    "domain": "生命医学主题库",
+    "system": "眼病/慢病数据标准体系",
+    "group": "眼病/慢病知识图谱Schema标准",
+    "title": "眼病/慢病药物知识图谱标准",
+    "status": "已发布",
+    "version": "V1.0",
+    "owner": "生命科学数据标准组",
+    "desc": "围绕生产厂家、药物作用、药物成分、用法用量、适用人群、禁忌人群、药物毒理、不良反应等知识要素，规范正文内容及来源类型说明。",
+    "dimensions": [
+      "生产厂家",
+      "药物作用",
+      "药物成分",
+      "用法用量",
+      "适用人群",
+      "禁忌人群",
+      "药物毒理",
+      "不良反应"
+    ],
+    "clauses": [
+      {
+        "type": "生产厂家",
+        "content": "定义生产厂家标识与药品关联，统一实体属性及关联表达。",
+        "parameter": "名称、标识、属性与关系定义",
+        "unit": "Schema字段与关系规范",
+        "method": "字段完整性与关系一致性核验"
+      },
+      {
+        "type": "药物作用",
+        "content": "定义药物作用及对应适应证关联，统一实体属性及关联表达。",
+        "parameter": "名称、标识、属性与关系定义",
+        "unit": "Schema字段与关系规范",
+        "method": "字段完整性与关系一致性核验"
+      },
+      {
+        "type": "药物成分",
+        "content": "定义活性成分、辅料及组成关系，统一实体属性及关联表达。",
+        "parameter": "名称、标识、属性与关系定义",
+        "unit": "Schema字段与关系规范",
+        "method": "字段完整性与关系一致性核验"
+      },
+      {
+        "type": "用法用量",
+        "content": "定义来源说明书中的用法、剂量、频次与给药途径，统一实体属性及关联表达。",
+        "parameter": "名称、标识、属性与关系定义",
+        "unit": "Schema字段与关系规范",
+        "method": "字段完整性与关系一致性核验"
+      },
+      {
+        "type": "适用人群",
+        "content": "定义适用人群描述及条件，统一实体属性及关联表达。",
+        "parameter": "名称、标识、属性与关系定义",
+        "unit": "Schema字段与关系规范",
+        "method": "字段完整性与关系一致性核验"
+      },
+      {
+        "type": "禁忌人群",
+        "content": "定义禁忌人群描述及限制条件，统一实体属性及关联表达。",
+        "parameter": "名称、标识、属性与关系定义",
+        "unit": "Schema字段与关系规范",
+        "method": "字段完整性与关系一致性核验"
+      },
+      {
+        "type": "药物毒理",
+        "content": "定义毒理信息及证据来源，统一实体属性及关联表达。",
+        "parameter": "名称、标识、属性与关系定义",
+        "unit": "Schema字段与关系规范",
+        "method": "字段完整性与关系一致性核验"
+      },
+      {
+        "type": "不良反应",
+        "content": "定义不良反应名称、表现及来源描述，统一实体属性及关联表达。",
+        "parameter": "名称、标识、属性与关系定义",
+        "unit": "Schema字段与关系规范",
+        "method": "字段完整性与关系一致性核验"
+      },
+      {
+        "type": "医学资源来源",
+        "content": "利用临床指南、临床路径、临床数据、药品说明书、医学书籍和医学文献等高质量医学资源，记录来源名称、版本及对应知识条目。",
+        "parameter": "资源类型、来源标识、版本、引用位置",
+        "unit": "来源追溯规范",
+        "method": "知识条目与来源核对"
+      },
+      {
+        "type": "Schema构建",
+        "content": "以药物知识要素为核心，定义实体、属性与关系，并保留来源引用。",
+        "parameter": "实体类型、属性类型、关系起点与终点",
+        "unit": "知识图谱Schema",
+        "method": "Schema结构及关联规则校验"
+      }
+    ],
+    "scope": "眼病/慢病药物知识图谱的构建、维护与校验",
+    "output": "药物实体、属性及关系定义，医学资源来源引用和Schema校验规则",
+    "source": "生命医学主题库 / 眼病/慢病数据标准体系 / 眼病/慢病知识图谱Schema标准"
+  },
+  {
+    "id": "STD-MED-12",
+    "code": "STD-MED-12",
+    "domain": "生命医学主题库",
+    "system": "眼病/慢病数据标准体系",
+    "group": "眼病/慢病知识图谱Schema标准",
+    "title": "眼病/慢病检验检查知识图谱标准",
+    "status": "已发布",
+    "version": "V1.0",
+    "owner": "生命科学数据标准组",
+    "desc": "围绕检查方法、检查流程、结果指标、检查原理、检查仪器等知识要素，规范正文内容及来源类型说明。",
+    "dimensions": [
+      "检查方法",
+      "检查流程",
+      "结果指标",
+      "检查原理",
+      "检查仪器"
+    ],
+    "clauses": [
+      {
+        "type": "检查方法",
+        "content": "定义检查项目与方法的对应关系，统一实体属性及关联表达。",
+        "parameter": "名称、标识、属性与关系定义",
+        "unit": "Schema字段与关系规范",
+        "method": "字段完整性与关系一致性核验"
+      },
+      {
+        "type": "检查流程",
+        "content": "定义检查步骤、前置条件及顺序，统一实体属性及关联表达。",
+        "parameter": "名称、标识、属性与关系定义",
+        "unit": "Schema字段与关系规范",
+        "method": "字段完整性与关系一致性核验"
+      },
+      {
+        "type": "结果指标",
+        "content": "定义指标名称、单位、结果类型及来源参考范围，统一实体属性及关联表达。",
+        "parameter": "名称、标识、属性与关系定义",
+        "unit": "Schema字段与关系规范",
+        "method": "字段完整性与关系一致性核验"
+      },
+      {
+        "type": "检查原理",
+        "content": "定义检查原理与适用项目的关联，统一实体属性及关联表达。",
+        "parameter": "名称、标识、属性与关系定义",
+        "unit": "Schema字段与关系规范",
+        "method": "字段完整性与关系一致性核验"
+      },
+      {
+        "type": "检查仪器",
+        "content": "定义仪器名称、型号及对应检查项目，统一实体属性及关联表达。",
+        "parameter": "名称、标识、属性与关系定义",
+        "unit": "Schema字段与关系规范",
+        "method": "字段完整性与关系一致性核验"
+      },
+      {
+        "type": "医学资源来源",
+        "content": "利用临床指南、临床路径、临床数据、药品说明书、医学书籍和医学文献等高质量医学资源，记录来源名称、版本及对应知识条目。",
+        "parameter": "资源类型、来源标识、版本、引用位置",
+        "unit": "来源追溯规范",
+        "method": "知识条目与来源核对"
+      },
+      {
+        "type": "Schema构建",
+        "content": "以检验检查知识要素为核心，定义实体、属性与关系，并保留来源引用。",
+        "parameter": "实体类型、属性类型、关系起点与终点",
+        "unit": "知识图谱Schema",
+        "method": "Schema结构及关联规则校验"
+      }
+    ],
+    "scope": "眼病/慢病检验检查知识图谱的构建、维护与校验",
+    "output": "检验检查实体、属性及关系定义，医学资源来源引用和Schema校验规则",
+    "source": "生命医学主题库 / 眼病/慢病数据标准体系 / 眼病/慢病知识图谱Schema标准"
+  },
+  {
+    "id": "STD-MED-13",
+    "code": "STD-MED-13",
+    "domain": "生命医学主题库",
+    "system": "眼病/慢病数据标准体系",
+    "group": "眼病/慢病知识图谱Schema标准",
+    "title": "眼病/慢病手术操作知识图谱标准",
+    "status": "已发布",
+    "version": "V1.0",
+    "owner": "生命科学数据标准组",
+    "desc": "围绕使用器材、麻醉方式、给药途径、注意事项、术前检查、术中操作、护理操作等知识要素，规范正文内容及来源类型说明。",
+    "dimensions": [
+      "使用器材",
+      "麻醉方式",
+      "给药途径",
+      "注意事项",
+      "术前检查",
+      "术中操作",
+      "护理操作"
+    ],
+    "clauses": [
+      {
+        "type": "使用器材",
+        "content": "定义器材名称、规格及对应手术操作，统一实体属性及关联表达。",
+        "parameter": "名称、标识、属性与关系定义",
+        "unit": "Schema字段与关系规范",
+        "method": "字段完整性与关系一致性核验"
+      },
+      {
+        "type": "麻醉方式",
+        "content": "定义麻醉方式及对应手术场景，统一实体属性及关联表达。",
+        "parameter": "名称、标识、属性与关系定义",
+        "unit": "Schema字段与关系规范",
+        "method": "字段完整性与关系一致性核验"
+      },
+      {
+        "type": "给药途径",
+        "content": "定义给药途径与手术用药的关联，统一实体属性及关联表达。",
+        "parameter": "名称、标识、属性与关系定义",
+        "unit": "Schema字段与关系规范",
+        "method": "字段完整性与关系一致性核验"
+      },
+      {
+        "type": "注意事项",
+        "content": "定义操作注意事项及适用条件，统一实体属性及关联表达。",
+        "parameter": "名称、标识、属性与关系定义",
+        "unit": "Schema字段与关系规范",
+        "method": "字段完整性与关系一致性核验"
+      },
+      {
+        "type": "术前检查",
+        "content": "定义术前检查项目及前置要求，统一实体属性及关联表达。",
+        "parameter": "名称、标识、属性与关系定义",
+        "unit": "Schema字段与关系规范",
+        "method": "字段完整性与关系一致性核验"
+      },
+      {
+        "type": "术中操作",
+        "content": "定义术中操作步骤及顺序关系，统一实体属性及关联表达。",
+        "parameter": "名称、标识、属性与关系定义",
+        "unit": "Schema字段与关系规范",
+        "method": "字段完整性与关系一致性核验"
+      },
+      {
+        "type": "护理操作",
+        "content": "定义护理项目、操作流程及随访关联，统一实体属性及关联表达。",
+        "parameter": "名称、标识、属性与关系定义",
+        "unit": "Schema字段与关系规范",
+        "method": "字段完整性与关系一致性核验"
+      },
+      {
+        "type": "医学资源来源",
+        "content": "利用临床指南、临床路径、临床数据、药品说明书、医学书籍和医学文献等高质量医学资源，记录来源名称、版本及对应知识条目。",
+        "parameter": "资源类型、来源标识、版本、引用位置",
+        "unit": "来源追溯规范",
+        "method": "知识条目与来源核对"
+      },
+      {
+        "type": "Schema构建",
+        "content": "以手术操作知识要素为核心，定义实体、属性与关系，并保留来源引用。",
+        "parameter": "实体类型、属性类型、关系起点与终点",
+        "unit": "知识图谱Schema",
+        "method": "Schema结构及关联规则校验"
+      }
+    ],
+    "scope": "眼病/慢病手术操作知识图谱的构建、维护与校验",
+    "output": "手术操作实体、属性及关系定义，医学资源来源引用和Schema校验规则",
+    "source": "生命医学主题库 / 眼病/慢病数据标准体系 / 眼病/慢病知识图谱Schema标准"
+  },
+  {
+    "id": "STD-MED-14",
+    "code": "STD-MED-14",
+    "domain": "生命医学主题库",
+    "system": "眼病/慢病数据标准体系",
+    "group": "眼病/慢病知识图谱Schema标准",
+    "title": "眼病/慢病病历知识图谱标准",
+    "status": "已发布",
+    "version": "V1.0",
+    "owner": "生命科学数据标准组",
+    "desc": "围绕人口统计信息、全身病史、眼病史、检验检查结果、主诉症状、手术方式、用药用量、医学影像等知识要素，规范正文内容及来源类型说明。",
+    "dimensions": [
+      "人口统计信息",
+      "全身病史",
+      "眼病史",
+      "检验检查结果",
+      "主诉症状",
+      "手术方式",
+      "用药用量",
+      "医学影像"
+    ],
+    "clauses": [
+      {
+        "type": "人口统计信息",
+        "content": "定义患者标识、性别、年龄等基础属性，统一实体属性及关联表达。",
+        "parameter": "名称、标识、属性与关系定义",
+        "unit": "Schema字段与关系规范",
+        "method": "字段完整性与关系一致性核验"
+      },
+      {
+        "type": "全身病史",
+        "content": "定义全身疾病、既往史与时间关联，统一实体属性及关联表达。",
+        "parameter": "名称、标识、属性与关系定义",
+        "unit": "Schema字段与关系规范",
+        "method": "字段完整性与关系一致性核验"
+      },
+      {
+        "type": "眼病史",
+        "content": "定义眼部疾病、眼别及眼病病程，统一实体属性及关联表达。",
+        "parameter": "名称、标识、属性与关系定义",
+        "unit": "Schema字段与关系规范",
+        "method": "字段完整性与关系一致性核验"
+      },
+      {
+        "type": "检验检查结果",
+        "content": "定义检验检查项目、结果、单位和时间，统一实体属性及关联表达。",
+        "parameter": "名称、标识、属性与关系定义",
+        "unit": "Schema字段与关系规范",
+        "method": "字段完整性与关系一致性核验"
+      },
+      {
+        "type": "主诉症状",
+        "content": "定义主诉及症状、持续时间和眼别，统一实体属性及关联表达。",
+        "parameter": "名称、标识、属性与关系定义",
+        "unit": "Schema字段与关系规范",
+        "method": "字段完整性与关系一致性核验"
+      },
+      {
+        "type": "手术方式",
+        "content": "定义手术名称、方式及时间，统一实体属性及关联表达。",
+        "parameter": "名称、标识、属性与关系定义",
+        "unit": "Schema字段与关系规范",
+        "method": "字段完整性与关系一致性核验"
+      },
+      {
+        "type": "用药用量",
+        "content": "定义药物名称、剂量、频次、途径及用药时间，统一实体属性及关联表达。",
+        "parameter": "名称、标识、属性与关系定义",
+        "unit": "Schema字段与关系规范",
+        "method": "字段完整性与关系一致性核验"
+      },
+      {
+        "type": "医学影像",
+        "content": "定义影像类型、眼别、采集时间和影像引用，统一实体属性及关联表达。",
+        "parameter": "名称、标识、属性与关系定义",
+        "unit": "Schema字段与关系规范",
+        "method": "字段完整性与关系一致性核验"
+      },
+      {
+        "type": "医学资源来源",
+        "content": "利用临床指南、临床路径、临床数据、药品说明书、医学书籍和医学文献等高质量医学资源，记录来源名称、版本及对应知识条目。",
+        "parameter": "资源类型、来源标识、版本、引用位置",
+        "unit": "来源追溯规范",
+        "method": "知识条目与来源核对"
+      },
+      {
+        "type": "Schema构建",
+        "content": "以病历知识要素为核心，定义实体、属性与关系，并保留来源引用。",
+        "parameter": "实体类型、属性类型、关系起点与终点",
+        "unit": "知识图谱Schema",
+        "method": "Schema结构及关联规则校验"
+      }
+    ],
+    "scope": "眼病/慢病病历知识图谱的构建、维护与校验",
+    "output": "病历实体、属性及关系定义，医学资源来源引用和Schema校验规则",
+    "source": "生命医学主题库 / 眼病/慢病数据标准体系 / 眼病/慢病知识图谱Schema标准"
+  }
+]);
+
     // 标准体系字典 (标准体系 -> 专业分类)
     const STANDARD_HIERARCHY = {
       '生命医学主题库': {
@@ -3557,13 +4150,15 @@
         groups: [
           '眼病/慢病数据采集规范及标准',
           '眼病/慢病疾病分类和病灶数据集标准',
-          '眼病/慢病图像质量评价标准'
+          '眼病/慢病图像质量评价标准',
+          '眼病/慢病知识图谱Schema标准'
         ]
       }
     };
 
     // 需规约束：第二页条款类型按“专业分类”收敛，避免不同标准项的采集范围混用
     const GROUP_CLAUSE_TYPES = {
+      "眼病/慢病知识图谱Schema标准": ["病因", "症状", "就医", "治疗", "预后", "日常", "生产厂家", "药物作用", "药物成分", "用法用量", "适用人群", "禁忌人群", "药物毒理", "不良反应", "检查方法", "检查流程", "结果指标", "检查原理", "检查仪器", "使用器材", "麻醉方式", "给药途径", "注意事项", "术前检查", "术中操作", "护理操作", "人口统计信息", "全身病史", "眼病史", "检验检查结果", "主诉症状", "手术方式", "用药用量", "医学影像", "医学资源来源", "Schema构建"],
       '眼病/慢病数据采集规范及标准': ['人口学信息', '临床信息', '影像信息', '随访信息', '元数据体系', '采集设备元信息', '数据来源与时间', '质量等级元数据', '语义互通与追溯', '采集传输流程', 'API接口标准', '传输加密协议', '数据校验机制'],
       '眼病/慢病疾病分类和病灶数据集标准': ['患者基础信息', '病程时序', '临床用药', '慢病并发症', '糖网诊断等级', '黄斑变性标准', '青光眼标准', '多中心比对规则', '微血管瘤分割', '出血病灶分割', '渗出病灶分割', '层级与存储格式'],
       '眼病/慢病图像质量评价标准': ['客观质量指标', '主观评估指标', 'A/B/C分级体系', '准入规则', '退化类型判定', '算法操作规范', '特征真实性保真', '人工审核机制']
@@ -3633,6 +4228,8 @@
     }
 
     function resetClauseRowsForGroup() {
+      syncGraphFormMode();
+      if (isGraphForm()) return;
       if (!document.getElementById('clauseRowsBody')) return;
       standardFormState.activeClauseTab = null;
       standardFormState.clauses = getDefaultClausesForCurrentGroup();
@@ -3676,7 +4273,7 @@
         const matchDomain = sysState.domain === '全部' || item.domain === sysState.domain;
         const matchCatalog = sysState.catalog === '全部' || item.system === sysState.catalog || item.group === sysState.catalog;
         const matchStatus = sysState.status === '全部' || item.status === sysState.status;
-        
+
         let matchKw = true;
         if (kw) {
           const searchPool = [
@@ -3712,7 +4309,7 @@
             <span style="font-size:11px; font-weight:600; color:var(--muted);">${domainCount}项</span>
           </div>
         `);
-        
+
         // 体系节点
         const systemActive = sysState.catalog === hier.system ? 'active' : '';
         html.push(`
@@ -3881,6 +4478,1514 @@
     }
 
     // 详情抽屉展示
+    const graphSourceDefinitions = {
+  "临床指南": "临床指南是围绕特定疾病或临床问题，综合研究证据与专业意见形成的指导性文件，用于规范诊疗决策、评估和管理。",
+  "临床路径": "临床路径是针对特定疾病或诊疗过程制定的标准化流程，明确检查、治疗、护理与随访等环节的顺序和要求。",
+  "临床数据": "临床数据是在诊疗、检查、治疗及随访过程中产生并记录的信息，包括病史、检验检查结果、影像、用药和转归等。",
+  "药品说明书": "药品说明书是载明药品成分、适应证、用法用量、禁忌、不良反应及注意事项等信息的正式文件。",
+  "医学书籍": "医学书籍是系统介绍医学理论、疾病知识和专业实践的出版物，为概念理解、术语规范和知识整理提供基础。",
+  "医学文献": "医学文献是记录医学研究、观察结果和专业讨论的论文或报告，用于补充研究发现、证据背景及知识进展。"
+};
+    const graphKnowledgeContent = {
+  "STD-MED-10": {
+    "病因": {
+      "subtitle": "病因机制与相关因素",
+      "paragraphs": [
+        "概述糖尿病相关高血糖与视网膜微血管损伤的关联，整理病程、血糖、血压及血脂等相关因素，为病因知识归纳提供统一口径。"
+      ],
+      "resources": [
+        {
+          "category": "临床指南",
+          "title": "临床指南",
+          "text": "临床指南是围绕特定疾病或临床问题，综合研究证据与专业意见形成的指导性文件，用于规范诊疗决策、评估和管理。"
+        },
+        {
+          "category": "临床路径",
+          "title": "临床路径",
+          "text": "临床路径是针对特定疾病或诊疗过程制定的标准化流程，明确检查、治疗、护理与随访等环节的顺序和要求。"
+        },
+        {
+          "category": "临床数据",
+          "title": "临床数据",
+          "text": "临床数据是在诊疗、检查、治疗及随访过程中产生并记录的信息，包括病史、检验检查结果、影像、用药和转归等。"
+        },
+        {
+          "category": "药品说明书",
+          "title": "药品说明书",
+          "text": "药品说明书是载明药品成分、适应证、用法用量、禁忌、不良反应及注意事项等信息的正式文件。"
+        },
+        {
+          "category": "医学书籍",
+          "title": "医学书籍",
+          "text": "医学书籍是系统介绍医学理论、疾病知识和专业实践的出版物，为概念理解、术语规范和知识整理提供基础。"
+        },
+        {
+          "category": "医学文献",
+          "title": "医学文献",
+          "text": "医学文献是记录医学研究、观察结果和专业讨论的论文或报告，用于补充研究发现、证据背景及知识进展。"
+        }
+      ],
+      "context": "糖尿病视网膜病变"
+    },
+    "症状": {
+      "subtitle": "症状表现与临床线索",
+      "paragraphs": [
+        "本标准以症状为知识要素，记录症状名称、主观感受、起病方式、持续时间、眼别和伴随表现，区分患者主诉与检查体征。"
+      ],
+      "resources": [
+        {
+          "category": "临床指南",
+          "title": "临床指南",
+          "text": "临床指南是围绕特定疾病或临床问题，综合研究证据与专业意见形成的指导性文件，用于规范诊疗决策、评估和管理。"
+        },
+        {
+          "category": "临床路径",
+          "title": "临床路径",
+          "text": "临床路径是针对特定疾病或诊疗过程制定的标准化流程，明确检查、治疗、护理与随访等环节的顺序和要求。"
+        },
+        {
+          "category": "临床数据",
+          "title": "临床数据",
+          "text": "临床数据是在诊疗、检查、治疗及随访过程中产生并记录的信息，包括病史、检验检查结果、影像、用药和转归等。"
+        },
+        {
+          "category": "药品说明书",
+          "title": "药品说明书",
+          "text": "药品说明书是载明药品成分、适应证、用法用量、禁忌、不良反应及注意事项等信息的正式文件。"
+        },
+        {
+          "category": "医学书籍",
+          "title": "医学书籍",
+          "text": "医学书籍是系统介绍医学理论、疾病知识和专业实践的出版物，为概念理解、术语规范和知识整理提供基础。"
+        },
+        {
+          "category": "医学文献",
+          "title": "医学文献",
+          "text": "医学文献是记录医学研究、观察结果和专业讨论的论文或报告，用于补充研究发现、证据背景及知识进展。"
+        }
+      ],
+      "context": "糖尿病视网膜病变"
+    },
+    "就医": {
+      "subtitle": "就医场景与转诊要点",
+      "paragraphs": [
+        "本标准以就医为知识要素，整理就诊科室、就医触发情形、初诊所需资料、复诊事项和转诊依据。"
+      ],
+      "resources": [
+        {
+          "category": "临床指南",
+          "title": "临床指南",
+          "text": "临床指南是围绕特定疾病或临床问题，综合研究证据与专业意见形成的指导性文件，用于规范诊疗决策、评估和管理。"
+        },
+        {
+          "category": "临床路径",
+          "title": "临床路径",
+          "text": "临床路径是针对特定疾病或诊疗过程制定的标准化流程，明确检查、治疗、护理与随访等环节的顺序和要求。"
+        },
+        {
+          "category": "临床数据",
+          "title": "临床数据",
+          "text": "临床数据是在诊疗、检查、治疗及随访过程中产生并记录的信息，包括病史、检验检查结果、影像、用药和转归等。"
+        },
+        {
+          "category": "药品说明书",
+          "title": "药品说明书",
+          "text": "药品说明书是载明药品成分、适应证、用法用量、禁忌、不良反应及注意事项等信息的正式文件。"
+        },
+        {
+          "category": "医学书籍",
+          "title": "医学书籍",
+          "text": "医学书籍是系统介绍医学理论、疾病知识和专业实践的出版物，为概念理解、术语规范和知识整理提供基础。"
+        },
+        {
+          "category": "医学文献",
+          "title": "医学文献",
+          "text": "医学文献是记录医学研究、观察结果和专业讨论的论文或报告，用于补充研究发现、证据背景及知识进展。"
+        }
+      ],
+      "context": "糖尿病视网膜病变"
+    },
+    "治疗": {
+      "subtitle": "治疗方式与适用条件",
+      "paragraphs": [
+        "本标准以治疗为知识要素，按观察随访、药物、激光和手术等方式归纳适用病情、前置评估和疗效观察内容。"
+      ],
+      "resources": [
+        {
+          "category": "临床指南",
+          "title": "临床指南",
+          "text": "临床指南是围绕特定疾病或临床问题，综合研究证据与专业意见形成的指导性文件，用于规范诊疗决策、评估和管理。"
+        },
+        {
+          "category": "临床路径",
+          "title": "临床路径",
+          "text": "临床路径是针对特定疾病或诊疗过程制定的标准化流程，明确检查、治疗、护理与随访等环节的顺序和要求。"
+        },
+        {
+          "category": "临床数据",
+          "title": "临床数据",
+          "text": "临床数据是在诊疗、检查、治疗及随访过程中产生并记录的信息，包括病史、检验检查结果、影像、用药和转归等。"
+        },
+        {
+          "category": "药品说明书",
+          "title": "药品说明书",
+          "text": "药品说明书是载明药品成分、适应证、用法用量、禁忌、不良反应及注意事项等信息的正式文件。"
+        },
+        {
+          "category": "医学书籍",
+          "title": "医学书籍",
+          "text": "医学书籍是系统介绍医学理论、疾病知识和专业实践的出版物，为概念理解、术语规范和知识整理提供基础。"
+        },
+        {
+          "category": "医学文献",
+          "title": "医学文献",
+          "text": "医学文献是记录医学研究、观察结果和专业讨论的论文或报告，用于补充研究发现、证据背景及知识进展。"
+        }
+      ],
+      "context": "糖尿病视网膜病变"
+    },
+    "预后": {
+      "subtitle": "疾病转归与影响因素",
+      "paragraphs": [
+        "本标准以预后为知识要素，描述视功能、病变进展、复发及并发症等转归，记录基线病情、干预背景和随访期限。"
+      ],
+      "resources": [
+        {
+          "category": "临床指南",
+          "title": "临床指南",
+          "text": "临床指南是围绕特定疾病或临床问题，综合研究证据与专业意见形成的指导性文件，用于规范诊疗决策、评估和管理。"
+        },
+        {
+          "category": "临床路径",
+          "title": "临床路径",
+          "text": "临床路径是针对特定疾病或诊疗过程制定的标准化流程，明确检查、治疗、护理与随访等环节的顺序和要求。"
+        },
+        {
+          "category": "临床数据",
+          "title": "临床数据",
+          "text": "临床数据是在诊疗、检查、治疗及随访过程中产生并记录的信息，包括病史、检验检查结果、影像、用药和转归等。"
+        },
+        {
+          "category": "药品说明书",
+          "title": "药品说明书",
+          "text": "药品说明书是载明药品成分、适应证、用法用量、禁忌、不良反应及注意事项等信息的正式文件。"
+        },
+        {
+          "category": "医学书籍",
+          "title": "医学书籍",
+          "text": "医学书籍是系统介绍医学理论、疾病知识和专业实践的出版物，为概念理解、术语规范和知识整理提供基础。"
+        },
+        {
+          "category": "医学文献",
+          "title": "医学文献",
+          "text": "医学文献是记录医学研究、观察结果和专业讨论的论文或报告，用于补充研究发现、证据背景及知识进展。"
+        }
+      ],
+      "context": "糖尿病视网膜病变"
+    },
+    "日常": {
+      "subtitle": "日常管理与随访规范",
+      "paragraphs": [
+        "本标准以日常为知识要素，归纳血糖、血压和血脂管理、生活方式、遵医嘱用药和眼底复查相关知识。"
+      ],
+      "resources": [
+        {
+          "category": "临床指南",
+          "title": "临床指南",
+          "text": "临床指南是围绕特定疾病或临床问题，综合研究证据与专业意见形成的指导性文件，用于规范诊疗决策、评估和管理。"
+        },
+        {
+          "category": "临床路径",
+          "title": "临床路径",
+          "text": "临床路径是针对特定疾病或诊疗过程制定的标准化流程，明确检查、治疗、护理与随访等环节的顺序和要求。"
+        },
+        {
+          "category": "临床数据",
+          "title": "临床数据",
+          "text": "临床数据是在诊疗、检查、治疗及随访过程中产生并记录的信息，包括病史、检验检查结果、影像、用药和转归等。"
+        },
+        {
+          "category": "药品说明书",
+          "title": "药品说明书",
+          "text": "药品说明书是载明药品成分、适应证、用法用量、禁忌、不良反应及注意事项等信息的正式文件。"
+        },
+        {
+          "category": "医学书籍",
+          "title": "医学书籍",
+          "text": "医学书籍是系统介绍医学理论、疾病知识和专业实践的出版物，为概念理解、术语规范和知识整理提供基础。"
+        },
+        {
+          "category": "医学文献",
+          "title": "医学文献",
+          "text": "医学文献是记录医学研究、观察结果和专业讨论的论文或报告，用于补充研究发现、证据背景及知识进展。"
+        }
+      ],
+      "context": "糖尿病视网膜病变"
+    }
+  },
+  "STD-MED-11": {
+    "生产厂家": {
+      "subtitle": "药品生产主体与版本识别",
+      "paragraphs": [
+        "本标准以生产厂家为知识要素，记录药品通用名、商品名、生产厂家、上市许可持有人及注册地区。"
+      ],
+      "resources": [
+        {
+          "category": "临床指南",
+          "title": "临床指南",
+          "text": "临床指南是围绕特定疾病或临床问题，综合研究证据与专业意见形成的指导性文件，用于规范诊疗决策、评估和管理。"
+        },
+        {
+          "category": "临床路径",
+          "title": "临床路径",
+          "text": "临床路径是针对特定疾病或诊疗过程制定的标准化流程，明确检查、治疗、护理与随访等环节的顺序和要求。"
+        },
+        {
+          "category": "临床数据",
+          "title": "临床数据",
+          "text": "临床数据是在诊疗、检查、治疗及随访过程中产生并记录的信息，包括病史、检验检查结果、影像、用药和转归等。"
+        },
+        {
+          "category": "药品说明书",
+          "title": "药品说明书",
+          "text": "药品说明书是载明药品成分、适应证、用法用量、禁忌、不良反应及注意事项等信息的正式文件。"
+        },
+        {
+          "category": "医学书籍",
+          "title": "医学书籍",
+          "text": "医学书籍是系统介绍医学理论、疾病知识和专业实践的出版物，为概念理解、术语规范和知识整理提供基础。"
+        },
+        {
+          "category": "医学文献",
+          "title": "医学文献",
+          "text": "医学文献是记录医学研究、观察结果和专业讨论的论文或报告，用于补充研究发现、证据背景及知识进展。"
+        }
+      ],
+      "context": "眼病用药 · EYLEA资料示例"
+    },
+    "药物作用": {
+      "subtitle": "药理作用与适应证关联",
+      "paragraphs": [
+        "本标准以药物作用为知识要素，记录作用靶点、作用机制、药理效应及批准适应证，区分药理机制与临床观察结果。"
+      ],
+      "resources": [
+        {
+          "category": "临床指南",
+          "title": "临床指南",
+          "text": "临床指南是围绕特定疾病或临床问题，综合研究证据与专业意见形成的指导性文件，用于规范诊疗决策、评估和管理。"
+        },
+        {
+          "category": "临床路径",
+          "title": "临床路径",
+          "text": "临床路径是针对特定疾病或诊疗过程制定的标准化流程，明确检查、治疗、护理与随访等环节的顺序和要求。"
+        },
+        {
+          "category": "临床数据",
+          "title": "临床数据",
+          "text": "临床数据是在诊疗、检查、治疗及随访过程中产生并记录的信息，包括病史、检验检查结果、影像、用药和转归等。"
+        },
+        {
+          "category": "药品说明书",
+          "title": "药品说明书",
+          "text": "药品说明书是载明药品成分、适应证、用法用量、禁忌、不良反应及注意事项等信息的正式文件。"
+        },
+        {
+          "category": "医学书籍",
+          "title": "医学书籍",
+          "text": "医学书籍是系统介绍医学理论、疾病知识和专业实践的出版物，为概念理解、术语规范和知识整理提供基础。"
+        },
+        {
+          "category": "医学文献",
+          "title": "医学文献",
+          "text": "医学文献是记录医学研究、观察结果和专业讨论的论文或报告，用于补充研究发现、证据背景及知识进展。"
+        }
+      ],
+      "context": "眼病用药 · EYLEA资料示例"
+    },
+    "药物成分": {
+      "subtitle": "活性成分与辅料组成",
+      "paragraphs": [
+        "本标准以药物成分为知识要素，记录活性成分、含量、浓度、辅料及制剂形式，保留原说明书计量单位。"
+      ],
+      "resources": [
+        {
+          "category": "临床指南",
+          "title": "临床指南",
+          "text": "临床指南是围绕特定疾病或临床问题，综合研究证据与专业意见形成的指导性文件，用于规范诊疗决策、评估和管理。"
+        },
+        {
+          "category": "临床路径",
+          "title": "临床路径",
+          "text": "临床路径是针对特定疾病或诊疗过程制定的标准化流程，明确检查、治疗、护理与随访等环节的顺序和要求。"
+        },
+        {
+          "category": "临床数据",
+          "title": "临床数据",
+          "text": "临床数据是在诊疗、检查、治疗及随访过程中产生并记录的信息，包括病史、检验检查结果、影像、用药和转归等。"
+        },
+        {
+          "category": "药品说明书",
+          "title": "药品说明书",
+          "text": "药品说明书是载明药品成分、适应证、用法用量、禁忌、不良反应及注意事项等信息的正式文件。"
+        },
+        {
+          "category": "医学书籍",
+          "title": "医学书籍",
+          "text": "医学书籍是系统介绍医学理论、疾病知识和专业实践的出版物，为概念理解、术语规范和知识整理提供基础。"
+        },
+        {
+          "category": "医学文献",
+          "title": "医学文献",
+          "text": "医学文献是记录医学研究、观察结果和专业讨论的论文或报告，用于补充研究发现、证据背景及知识进展。"
+        }
+      ],
+      "context": "眼病用药 · EYLEA资料示例"
+    },
+    "用法用量": {
+      "subtitle": "给药剂量与实施条件",
+      "paragraphs": [
+        "本标准以用法用量为知识要素，记录适应证、单次剂量、给药途径、频次、起始与维持阶段及特殊人群说明。"
+      ],
+      "resources": [
+        {
+          "category": "临床指南",
+          "title": "临床指南",
+          "text": "临床指南是围绕特定疾病或临床问题，综合研究证据与专业意见形成的指导性文件，用于规范诊疗决策、评估和管理。"
+        },
+        {
+          "category": "临床路径",
+          "title": "临床路径",
+          "text": "临床路径是针对特定疾病或诊疗过程制定的标准化流程，明确检查、治疗、护理与随访等环节的顺序和要求。"
+        },
+        {
+          "category": "临床数据",
+          "title": "临床数据",
+          "text": "临床数据是在诊疗、检查、治疗及随访过程中产生并记录的信息，包括病史、检验检查结果、影像、用药和转归等。"
+        },
+        {
+          "category": "药品说明书",
+          "title": "药品说明书",
+          "text": "药品说明书是载明药品成分、适应证、用法用量、禁忌、不良反应及注意事项等信息的正式文件。"
+        },
+        {
+          "category": "医学书籍",
+          "title": "医学书籍",
+          "text": "医学书籍是系统介绍医学理论、疾病知识和专业实践的出版物，为概念理解、术语规范和知识整理提供基础。"
+        },
+        {
+          "category": "医学文献",
+          "title": "医学文献",
+          "text": "医学文献是记录医学研究、观察结果和专业讨论的论文或报告，用于补充研究发现、证据背景及知识进展。"
+        }
+      ],
+      "context": "眼病用药 · EYLEA资料示例"
+    },
+    "适用人群": {
+      "subtitle": "适应证与人群范围",
+      "paragraphs": [
+        "本标准以适用人群为知识要素，记录适用疾病、年龄范围、病情条件以及说明书中的人群限制。"
+      ],
+      "resources": [
+        {
+          "category": "临床指南",
+          "title": "临床指南",
+          "text": "临床指南是围绕特定疾病或临床问题，综合研究证据与专业意见形成的指导性文件，用于规范诊疗决策、评估和管理。"
+        },
+        {
+          "category": "临床路径",
+          "title": "临床路径",
+          "text": "临床路径是针对特定疾病或诊疗过程制定的标准化流程，明确检查、治疗、护理与随访等环节的顺序和要求。"
+        },
+        {
+          "category": "临床数据",
+          "title": "临床数据",
+          "text": "临床数据是在诊疗、检查、治疗及随访过程中产生并记录的信息，包括病史、检验检查结果、影像、用药和转归等。"
+        },
+        {
+          "category": "药品说明书",
+          "title": "药品说明书",
+          "text": "药品说明书是载明药品成分、适应证、用法用量、禁忌、不良反应及注意事项等信息的正式文件。"
+        },
+        {
+          "category": "医学书籍",
+          "title": "医学书籍",
+          "text": "医学书籍是系统介绍医学理论、疾病知识和专业实践的出版物，为概念理解、术语规范和知识整理提供基础。"
+        },
+        {
+          "category": "医学文献",
+          "title": "医学文献",
+          "text": "医学文献是记录医学研究、观察结果和专业讨论的论文或报告，用于补充研究发现、证据背景及知识进展。"
+        }
+      ],
+      "context": "眼病用药 · EYLEA资料示例"
+    },
+    "禁忌人群": {
+      "subtitle": "禁忌证与慎用情境",
+      "paragraphs": [
+        "本标准以禁忌人群为知识要素，分别收录禁忌证、慎用情境、警告和注意事项，记录过敏及局部或全身疾病限制。"
+      ],
+      "resources": [
+        {
+          "category": "临床指南",
+          "title": "临床指南",
+          "text": "临床指南是围绕特定疾病或临床问题，综合研究证据与专业意见形成的指导性文件，用于规范诊疗决策、评估和管理。"
+        },
+        {
+          "category": "临床路径",
+          "title": "临床路径",
+          "text": "临床路径是针对特定疾病或诊疗过程制定的标准化流程，明确检查、治疗、护理与随访等环节的顺序和要求。"
+        },
+        {
+          "category": "临床数据",
+          "title": "临床数据",
+          "text": "临床数据是在诊疗、检查、治疗及随访过程中产生并记录的信息，包括病史、检验检查结果、影像、用药和转归等。"
+        },
+        {
+          "category": "药品说明书",
+          "title": "药品说明书",
+          "text": "药品说明书是载明药品成分、适应证、用法用量、禁忌、不良反应及注意事项等信息的正式文件。"
+        },
+        {
+          "category": "医学书籍",
+          "title": "医学书籍",
+          "text": "医学书籍是系统介绍医学理论、疾病知识和专业实践的出版物，为概念理解、术语规范和知识整理提供基础。"
+        },
+        {
+          "category": "医学文献",
+          "title": "医学文献",
+          "text": "医学文献是记录医学研究、观察结果和专业讨论的论文或报告，用于补充研究发现、证据背景及知识进展。"
+        }
+      ],
+      "context": "眼病用药 · EYLEA资料示例"
+    },
+    "药物毒理": {
+      "subtitle": "毒理研究与证据边界",
+      "paragraphs": [
+        "本标准以药物毒理为知识要素，记录研究对象、暴露条件、观察终点及毒理发现，区分非临床试验与临床数据。"
+      ],
+      "resources": [
+        {
+          "category": "临床指南",
+          "title": "临床指南",
+          "text": "临床指南是围绕特定疾病或临床问题，综合研究证据与专业意见形成的指导性文件，用于规范诊疗决策、评估和管理。"
+        },
+        {
+          "category": "临床路径",
+          "title": "临床路径",
+          "text": "临床路径是针对特定疾病或诊疗过程制定的标准化流程，明确检查、治疗、护理与随访等环节的顺序和要求。"
+        },
+        {
+          "category": "临床数据",
+          "title": "临床数据",
+          "text": "临床数据是在诊疗、检查、治疗及随访过程中产生并记录的信息，包括病史、检验检查结果、影像、用药和转归等。"
+        },
+        {
+          "category": "药品说明书",
+          "title": "药品说明书",
+          "text": "药品说明书是载明药品成分、适应证、用法用量、禁忌、不良反应及注意事项等信息的正式文件。"
+        },
+        {
+          "category": "医学书籍",
+          "title": "医学书籍",
+          "text": "医学书籍是系统介绍医学理论、疾病知识和专业实践的出版物，为概念理解、术语规范和知识整理提供基础。"
+        },
+        {
+          "category": "医学文献",
+          "title": "医学文献",
+          "text": "医学文献是记录医学研究、观察结果和专业讨论的论文或报告，用于补充研究发现、证据背景及知识进展。"
+        }
+      ],
+      "context": "眼病用药 · EYLEA资料示例"
+    },
+    "不良反应": {
+      "subtitle": "不良事件与安全观察",
+      "paragraphs": [
+        "本标准以不良反应为知识要素，记录不良反应名称、表现、严重程度、频率口径及观察背景。"
+      ],
+      "resources": [
+        {
+          "category": "临床指南",
+          "title": "临床指南",
+          "text": "临床指南是围绕特定疾病或临床问题，综合研究证据与专业意见形成的指导性文件，用于规范诊疗决策、评估和管理。"
+        },
+        {
+          "category": "临床路径",
+          "title": "临床路径",
+          "text": "临床路径是针对特定疾病或诊疗过程制定的标准化流程，明确检查、治疗、护理与随访等环节的顺序和要求。"
+        },
+        {
+          "category": "临床数据",
+          "title": "临床数据",
+          "text": "临床数据是在诊疗、检查、治疗及随访过程中产生并记录的信息，包括病史、检验检查结果、影像、用药和转归等。"
+        },
+        {
+          "category": "药品说明书",
+          "title": "药品说明书",
+          "text": "药品说明书是载明药品成分、适应证、用法用量、禁忌、不良反应及注意事项等信息的正式文件。"
+        },
+        {
+          "category": "医学书籍",
+          "title": "医学书籍",
+          "text": "医学书籍是系统介绍医学理论、疾病知识和专业实践的出版物，为概念理解、术语规范和知识整理提供基础。"
+        },
+        {
+          "category": "医学文献",
+          "title": "医学文献",
+          "text": "医学文献是记录医学研究、观察结果和专业讨论的论文或报告，用于补充研究发现、证据背景及知识进展。"
+        }
+      ],
+      "context": "眼病用药 · EYLEA资料示例"
+    }
+  },
+  "STD-MED-12": {
+    "检查方法": {
+      "subtitle": "检查方法与适用范围",
+      "paragraphs": [
+        "本标准以检查方法为知识要素，记录眼底照相、OCT、OCTA等项目的方法名称、目的、适用场景和操作前提。"
+      ],
+      "resources": [
+        {
+          "category": "临床指南",
+          "title": "临床指南",
+          "text": "临床指南是围绕特定疾病或临床问题，综合研究证据与专业意见形成的指导性文件，用于规范诊疗决策、评估和管理。"
+        },
+        {
+          "category": "临床路径",
+          "title": "临床路径",
+          "text": "临床路径是针对特定疾病或诊疗过程制定的标准化流程，明确检查、治疗、护理与随访等环节的顺序和要求。"
+        },
+        {
+          "category": "临床数据",
+          "title": "临床数据",
+          "text": "临床数据是在诊疗、检查、治疗及随访过程中产生并记录的信息，包括病史、检验检查结果、影像、用药和转归等。"
+        },
+        {
+          "category": "药品说明书",
+          "title": "药品说明书",
+          "text": "药品说明书是载明药品成分、适应证、用法用量、禁忌、不良反应及注意事项等信息的正式文件。"
+        },
+        {
+          "category": "医学书籍",
+          "title": "医学书籍",
+          "text": "医学书籍是系统介绍医学理论、疾病知识和专业实践的出版物，为概念理解、术语规范和知识整理提供基础。"
+        },
+        {
+          "category": "医学文献",
+          "title": "医学文献",
+          "text": "医学文献是记录医学研究、观察结果和专业讨论的论文或报告，用于补充研究发现、证据背景及知识进展。"
+        }
+      ],
+      "context": "眼底影像与检查"
+    },
+    "检查流程": {
+      "subtitle": "检查准备与执行流程",
+      "paragraphs": [
+        "本标准以检查流程为知识要素，按检查前准备、采集、质量核验和报告整理记录步骤，关联眼别与采集时间。"
+      ],
+      "resources": [
+        {
+          "category": "临床指南",
+          "title": "临床指南",
+          "text": "临床指南是围绕特定疾病或临床问题，综合研究证据与专业意见形成的指导性文件，用于规范诊疗决策、评估和管理。"
+        },
+        {
+          "category": "临床路径",
+          "title": "临床路径",
+          "text": "临床路径是针对特定疾病或诊疗过程制定的标准化流程，明确检查、治疗、护理与随访等环节的顺序和要求。"
+        },
+        {
+          "category": "临床数据",
+          "title": "临床数据",
+          "text": "临床数据是在诊疗、检查、治疗及随访过程中产生并记录的信息，包括病史、检验检查结果、影像、用药和转归等。"
+        },
+        {
+          "category": "药品说明书",
+          "title": "药品说明书",
+          "text": "药品说明书是载明药品成分、适应证、用法用量、禁忌、不良反应及注意事项等信息的正式文件。"
+        },
+        {
+          "category": "医学书籍",
+          "title": "医学书籍",
+          "text": "医学书籍是系统介绍医学理论、疾病知识和专业实践的出版物，为概念理解、术语规范和知识整理提供基础。"
+        },
+        {
+          "category": "医学文献",
+          "title": "医学文献",
+          "text": "医学文献是记录医学研究、观察结果和专业讨论的论文或报告，用于补充研究发现、证据背景及知识进展。"
+        }
+      ],
+      "context": "眼底影像与检查"
+    },
+    "结果指标": {
+      "subtitle": "结果指标与解释口径",
+      "paragraphs": [
+        "本标准以结果指标为知识要素，记录指标名称、定义、单位、测量区域、算法或设备版本及适用参考范围。"
+      ],
+      "resources": [
+        {
+          "category": "临床指南",
+          "title": "临床指南",
+          "text": "临床指南是围绕特定疾病或临床问题，综合研究证据与专业意见形成的指导性文件，用于规范诊疗决策、评估和管理。"
+        },
+        {
+          "category": "临床路径",
+          "title": "临床路径",
+          "text": "临床路径是针对特定疾病或诊疗过程制定的标准化流程，明确检查、治疗、护理与随访等环节的顺序和要求。"
+        },
+        {
+          "category": "临床数据",
+          "title": "临床数据",
+          "text": "临床数据是在诊疗、检查、治疗及随访过程中产生并记录的信息，包括病史、检验检查结果、影像、用药和转归等。"
+        },
+        {
+          "category": "药品说明书",
+          "title": "药品说明书",
+          "text": "药品说明书是载明药品成分、适应证、用法用量、禁忌、不良反应及注意事项等信息的正式文件。"
+        },
+        {
+          "category": "医学书籍",
+          "title": "医学书籍",
+          "text": "医学书籍是系统介绍医学理论、疾病知识和专业实践的出版物，为概念理解、术语规范和知识整理提供基础。"
+        },
+        {
+          "category": "医学文献",
+          "title": "医学文献",
+          "text": "医学文献是记录医学研究、观察结果和专业讨论的论文或报告，用于补充研究发现、证据背景及知识进展。"
+        }
+      ],
+      "context": "眼底影像与检查"
+    },
+    "检查原理": {
+      "subtitle": "成像原理与技术局限",
+      "paragraphs": [
+        "本标准以检查原理为知识要素，描述信号来源、成像方式及结构或血流信息的形成过程。"
+      ],
+      "resources": [
+        {
+          "category": "临床指南",
+          "title": "临床指南",
+          "text": "临床指南是围绕特定疾病或临床问题，综合研究证据与专业意见形成的指导性文件，用于规范诊疗决策、评估和管理。"
+        },
+        {
+          "category": "临床路径",
+          "title": "临床路径",
+          "text": "临床路径是针对特定疾病或诊疗过程制定的标准化流程，明确检查、治疗、护理与随访等环节的顺序和要求。"
+        },
+        {
+          "category": "临床数据",
+          "title": "临床数据",
+          "text": "临床数据是在诊疗、检查、治疗及随访过程中产生并记录的信息，包括病史、检验检查结果、影像、用药和转归等。"
+        },
+        {
+          "category": "药品说明书",
+          "title": "药品说明书",
+          "text": "药品说明书是载明药品成分、适应证、用法用量、禁忌、不良反应及注意事项等信息的正式文件。"
+        },
+        {
+          "category": "医学书籍",
+          "title": "医学书籍",
+          "text": "医学书籍是系统介绍医学理论、疾病知识和专业实践的出版物，为概念理解、术语规范和知识整理提供基础。"
+        },
+        {
+          "category": "医学文献",
+          "title": "医学文献",
+          "text": "医学文献是记录医学研究、观察结果和专业讨论的论文或报告，用于补充研究发现、证据背景及知识进展。"
+        }
+      ],
+      "context": "眼底影像与检查"
+    },
+    "检查仪器": {
+      "subtitle": "设备信息与采集条件",
+      "paragraphs": [
+        "本标准以检查仪器为知识要素，记录设备名称、厂家、型号、软件版本、扫描范围及关键采集参数。"
+      ],
+      "resources": [
+        {
+          "category": "临床指南",
+          "title": "临床指南",
+          "text": "临床指南是围绕特定疾病或临床问题，综合研究证据与专业意见形成的指导性文件，用于规范诊疗决策、评估和管理。"
+        },
+        {
+          "category": "临床路径",
+          "title": "临床路径",
+          "text": "临床路径是针对特定疾病或诊疗过程制定的标准化流程，明确检查、治疗、护理与随访等环节的顺序和要求。"
+        },
+        {
+          "category": "临床数据",
+          "title": "临床数据",
+          "text": "临床数据是在诊疗、检查、治疗及随访过程中产生并记录的信息，包括病史、检验检查结果、影像、用药和转归等。"
+        },
+        {
+          "category": "药品说明书",
+          "title": "药品说明书",
+          "text": "药品说明书是载明药品成分、适应证、用法用量、禁忌、不良反应及注意事项等信息的正式文件。"
+        },
+        {
+          "category": "医学书籍",
+          "title": "医学书籍",
+          "text": "医学书籍是系统介绍医学理论、疾病知识和专业实践的出版物，为概念理解、术语规范和知识整理提供基础。"
+        },
+        {
+          "category": "医学文献",
+          "title": "医学文献",
+          "text": "医学文献是记录医学研究、观察结果和专业讨论的论文或报告，用于补充研究发现、证据背景及知识进展。"
+        }
+      ],
+      "context": "眼底影像与检查"
+    }
+  },
+  "STD-MED-13": {
+    "使用器材": {
+      "subtitle": "手术器械与耗材规范",
+      "paragraphs": [
+        "本标准以使用器材为知识要素，记录器械名称、用途、规格、耗材及与手术步骤的对应关系。"
+      ],
+      "resources": [
+        {
+          "category": "临床指南",
+          "title": "临床指南",
+          "text": "临床指南是围绕特定疾病或临床问题，综合研究证据与专业意见形成的指导性文件，用于规范诊疗决策、评估和管理。"
+        },
+        {
+          "category": "临床路径",
+          "title": "临床路径",
+          "text": "临床路径是针对特定疾病或诊疗过程制定的标准化流程，明确检查、治疗、护理与随访等环节的顺序和要求。"
+        },
+        {
+          "category": "临床数据",
+          "title": "临床数据",
+          "text": "临床数据是在诊疗、检查、治疗及随访过程中产生并记录的信息，包括病史、检验检查结果、影像、用药和转归等。"
+        },
+        {
+          "category": "药品说明书",
+          "title": "药品说明书",
+          "text": "药品说明书是载明药品成分、适应证、用法用量、禁忌、不良反应及注意事项等信息的正式文件。"
+        },
+        {
+          "category": "医学书籍",
+          "title": "医学书籍",
+          "text": "医学书籍是系统介绍医学理论、疾病知识和专业实践的出版物，为概念理解、术语规范和知识整理提供基础。"
+        },
+        {
+          "category": "医学文献",
+          "title": "医学文献",
+          "text": "医学文献是记录医学研究、观察结果和专业讨论的论文或报告，用于补充研究发现、证据背景及知识进展。"
+        }
+      ],
+      "context": "眼底手术与围手术期"
+    },
+    "麻醉方式": {
+      "subtitle": "麻醉方式与评估要点",
+      "paragraphs": [
+        "本标准以麻醉方式为知识要素，记录麻醉方式、适用情境、术前评估和监测事项。"
+      ],
+      "resources": [
+        {
+          "category": "临床指南",
+          "title": "临床指南",
+          "text": "临床指南是围绕特定疾病或临床问题，综合研究证据与专业意见形成的指导性文件，用于规范诊疗决策、评估和管理。"
+        },
+        {
+          "category": "临床路径",
+          "title": "临床路径",
+          "text": "临床路径是针对特定疾病或诊疗过程制定的标准化流程，明确检查、治疗、护理与随访等环节的顺序和要求。"
+        },
+        {
+          "category": "临床数据",
+          "title": "临床数据",
+          "text": "临床数据是在诊疗、检查、治疗及随访过程中产生并记录的信息，包括病史、检验检查结果、影像、用药和转归等。"
+        },
+        {
+          "category": "药品说明书",
+          "title": "药品说明书",
+          "text": "药品说明书是载明药品成分、适应证、用法用量、禁忌、不良反应及注意事项等信息的正式文件。"
+        },
+        {
+          "category": "医学书籍",
+          "title": "医学书籍",
+          "text": "医学书籍是系统介绍医学理论、疾病知识和专业实践的出版物，为概念理解、术语规范和知识整理提供基础。"
+        },
+        {
+          "category": "医学文献",
+          "title": "医学文献",
+          "text": "医学文献是记录医学研究、观察结果和专业讨论的论文或报告，用于补充研究发现、证据背景及知识进展。"
+        }
+      ],
+      "context": "眼底手术与围手术期"
+    },
+    "给药途径": {
+      "subtitle": "手术相关给药途径",
+      "paragraphs": [
+        "本标准以给药途径为知识要素，记录药品名称、给药途径、部位、给药时机和与操作步骤的关联。"
+      ],
+      "resources": [
+        {
+          "category": "临床指南",
+          "title": "临床指南",
+          "text": "临床指南是围绕特定疾病或临床问题，综合研究证据与专业意见形成的指导性文件，用于规范诊疗决策、评估和管理。"
+        },
+        {
+          "category": "临床路径",
+          "title": "临床路径",
+          "text": "临床路径是针对特定疾病或诊疗过程制定的标准化流程，明确检查、治疗、护理与随访等环节的顺序和要求。"
+        },
+        {
+          "category": "临床数据",
+          "title": "临床数据",
+          "text": "临床数据是在诊疗、检查、治疗及随访过程中产生并记录的信息，包括病史、检验检查结果、影像、用药和转归等。"
+        },
+        {
+          "category": "药品说明书",
+          "title": "药品说明书",
+          "text": "药品说明书是载明药品成分、适应证、用法用量、禁忌、不良反应及注意事项等信息的正式文件。"
+        },
+        {
+          "category": "医学书籍",
+          "title": "医学书籍",
+          "text": "医学书籍是系统介绍医学理论、疾病知识和专业实践的出版物，为概念理解、术语规范和知识整理提供基础。"
+        },
+        {
+          "category": "医学文献",
+          "title": "医学文献",
+          "text": "医学文献是记录医学研究、观察结果和专业讨论的论文或报告，用于补充研究发现、证据背景及知识进展。"
+        }
+      ],
+      "context": "眼底手术与围手术期"
+    },
+    "注意事项": {
+      "subtitle": "操作风险与核验要点",
+      "paragraphs": [
+        "本标准以注意事项为知识要素，按术前、术中和术后归纳注意事项、异常识别和处置提示。"
+      ],
+      "resources": [
+        {
+          "category": "临床指南",
+          "title": "临床指南",
+          "text": "临床指南是围绕特定疾病或临床问题，综合研究证据与专业意见形成的指导性文件，用于规范诊疗决策、评估和管理。"
+        },
+        {
+          "category": "临床路径",
+          "title": "临床路径",
+          "text": "临床路径是针对特定疾病或诊疗过程制定的标准化流程，明确检查、治疗、护理与随访等环节的顺序和要求。"
+        },
+        {
+          "category": "临床数据",
+          "title": "临床数据",
+          "text": "临床数据是在诊疗、检查、治疗及随访过程中产生并记录的信息，包括病史、检验检查结果、影像、用药和转归等。"
+        },
+        {
+          "category": "药品说明书",
+          "title": "药品说明书",
+          "text": "药品说明书是载明药品成分、适应证、用法用量、禁忌、不良反应及注意事项等信息的正式文件。"
+        },
+        {
+          "category": "医学书籍",
+          "title": "医学书籍",
+          "text": "医学书籍是系统介绍医学理论、疾病知识和专业实践的出版物，为概念理解、术语规范和知识整理提供基础。"
+        },
+        {
+          "category": "医学文献",
+          "title": "医学文献",
+          "text": "医学文献是记录医学研究、观察结果和专业讨论的论文或报告，用于补充研究发现、证据背景及知识进展。"
+        }
+      ],
+      "context": "眼底手术与围手术期"
+    },
+    "术前检查": {
+      "subtitle": "术前评估与检查准备",
+      "paragraphs": [
+        "本标准以术前检查为知识要素，记录视功能、眼部结构、影像及全身评估项目与手术目的的关联。"
+      ],
+      "resources": [
+        {
+          "category": "临床指南",
+          "title": "临床指南",
+          "text": "临床指南是围绕特定疾病或临床问题，综合研究证据与专业意见形成的指导性文件，用于规范诊疗决策、评估和管理。"
+        },
+        {
+          "category": "临床路径",
+          "title": "临床路径",
+          "text": "临床路径是针对特定疾病或诊疗过程制定的标准化流程，明确检查、治疗、护理与随访等环节的顺序和要求。"
+        },
+        {
+          "category": "临床数据",
+          "title": "临床数据",
+          "text": "临床数据是在诊疗、检查、治疗及随访过程中产生并记录的信息，包括病史、检验检查结果、影像、用药和转归等。"
+        },
+        {
+          "category": "药品说明书",
+          "title": "药品说明书",
+          "text": "药品说明书是载明药品成分、适应证、用法用量、禁忌、不良反应及注意事项等信息的正式文件。"
+        },
+        {
+          "category": "医学书籍",
+          "title": "医学书籍",
+          "text": "医学书籍是系统介绍医学理论、疾病知识和专业实践的出版物，为概念理解、术语规范和知识整理提供基础。"
+        },
+        {
+          "category": "医学文献",
+          "title": "医学文献",
+          "text": "医学文献是记录医学研究、观察结果和专业讨论的论文或报告，用于补充研究发现、证据背景及知识进展。"
+        }
+      ],
+      "context": "眼底手术与围手术期"
+    },
+    "术中操作": {
+      "subtitle": "操作步骤与关键控制",
+      "paragraphs": [
+        "本标准以术中操作为知识要素，按步骤整理手术名称、操作顺序、关键解剖位置及观察要点。"
+      ],
+      "resources": [
+        {
+          "category": "临床指南",
+          "title": "临床指南",
+          "text": "临床指南是围绕特定疾病或临床问题，综合研究证据与专业意见形成的指导性文件，用于规范诊疗决策、评估和管理。"
+        },
+        {
+          "category": "临床路径",
+          "title": "临床路径",
+          "text": "临床路径是针对特定疾病或诊疗过程制定的标准化流程，明确检查、治疗、护理与随访等环节的顺序和要求。"
+        },
+        {
+          "category": "临床数据",
+          "title": "临床数据",
+          "text": "临床数据是在诊疗、检查、治疗及随访过程中产生并记录的信息，包括病史、检验检查结果、影像、用药和转归等。"
+        },
+        {
+          "category": "药品说明书",
+          "title": "药品说明书",
+          "text": "药品说明书是载明药品成分、适应证、用法用量、禁忌、不良反应及注意事项等信息的正式文件。"
+        },
+        {
+          "category": "医学书籍",
+          "title": "医学书籍",
+          "text": "医学书籍是系统介绍医学理论、疾病知识和专业实践的出版物，为概念理解、术语规范和知识整理提供基础。"
+        },
+        {
+          "category": "医学文献",
+          "title": "医学文献",
+          "text": "医学文献是记录医学研究、观察结果和专业讨论的论文或报告，用于补充研究发现、证据背景及知识进展。"
+        }
+      ],
+      "context": "眼底手术与围手术期"
+    },
+    "护理操作": {
+      "subtitle": "围手术期护理与随访",
+      "paragraphs": [
+        "本标准以护理操作为知识要素，按术前准备、术后观察、用药配合、体位要求及复查归纳护理内容。"
+      ],
+      "resources": [
+        {
+          "category": "临床指南",
+          "title": "临床指南",
+          "text": "临床指南是围绕特定疾病或临床问题，综合研究证据与专业意见形成的指导性文件，用于规范诊疗决策、评估和管理。"
+        },
+        {
+          "category": "临床路径",
+          "title": "临床路径",
+          "text": "临床路径是针对特定疾病或诊疗过程制定的标准化流程，明确检查、治疗、护理与随访等环节的顺序和要求。"
+        },
+        {
+          "category": "临床数据",
+          "title": "临床数据",
+          "text": "临床数据是在诊疗、检查、治疗及随访过程中产生并记录的信息，包括病史、检验检查结果、影像、用药和转归等。"
+        },
+        {
+          "category": "药品说明书",
+          "title": "药品说明书",
+          "text": "药品说明书是载明药品成分、适应证、用法用量、禁忌、不良反应及注意事项等信息的正式文件。"
+        },
+        {
+          "category": "医学书籍",
+          "title": "医学书籍",
+          "text": "医学书籍是系统介绍医学理论、疾病知识和专业实践的出版物，为概念理解、术语规范和知识整理提供基础。"
+        },
+        {
+          "category": "医学文献",
+          "title": "医学文献",
+          "text": "医学文献是记录医学研究、观察结果和专业讨论的论文或报告，用于补充研究发现、证据背景及知识进展。"
+        }
+      ],
+      "context": "眼底手术与围手术期"
+    }
+  },
+  "STD-MED-14": {
+    "人口统计信息": {
+      "subtitle": "患者身份与基础属性",
+      "paragraphs": [
+        "本标准以人口统计信息为知识要素，整理患者唯一标识、性别、年龄、出生日期及采集中心等信息的含义和记录口径。"
+      ],
+      "resources": [
+        {
+          "category": "临床指南",
+          "title": "临床指南",
+          "text": "临床指南是围绕特定疾病或临床问题，综合研究证据与专业意见形成的指导性文件，用于规范诊疗决策、评估和管理。"
+        },
+        {
+          "category": "临床路径",
+          "title": "临床路径",
+          "text": "临床路径是针对特定疾病或诊疗过程制定的标准化流程，明确检查、治疗、护理与随访等环节的顺序和要求。"
+        },
+        {
+          "category": "临床数据",
+          "title": "临床数据",
+          "text": "临床数据是在诊疗、检查、治疗及随访过程中产生并记录的信息，包括病史、检验检查结果、影像、用药和转归等。"
+        },
+        {
+          "category": "药品说明书",
+          "title": "药品说明书",
+          "text": "药品说明书是载明药品成分、适应证、用法用量、禁忌、不良反应及注意事项等信息的正式文件。"
+        },
+        {
+          "category": "医学书籍",
+          "title": "医学书籍",
+          "text": "医学书籍是系统介绍医学理论、疾病知识和专业实践的出版物，为概念理解、术语规范和知识整理提供基础。"
+        },
+        {
+          "category": "医学文献",
+          "title": "医学文献",
+          "text": "医学文献是记录医学研究、观察结果和专业讨论的论文或报告，用于补充研究发现、证据背景及知识进展。"
+        }
+      ],
+      "context": "眼病/慢病病例记录"
+    },
+    "全身病史": {
+      "subtitle": "系统疾病与既往史",
+      "paragraphs": [
+        "本标准以全身病史为知识要素，记录疾病名称、确诊或自述状态、病程、相关治疗以及与本次就诊的关联。"
+      ],
+      "resources": [
+        {
+          "category": "临床指南",
+          "title": "临床指南",
+          "text": "临床指南是围绕特定疾病或临床问题，综合研究证据与专业意见形成的指导性文件，用于规范诊疗决策、评估和管理。"
+        },
+        {
+          "category": "临床路径",
+          "title": "临床路径",
+          "text": "临床路径是针对特定疾病或诊疗过程制定的标准化流程，明确检查、治疗、护理与随访等环节的顺序和要求。"
+        },
+        {
+          "category": "临床数据",
+          "title": "临床数据",
+          "text": "临床数据是在诊疗、检查、治疗及随访过程中产生并记录的信息，包括病史、检验检查结果、影像、用药和转归等。"
+        },
+        {
+          "category": "药品说明书",
+          "title": "药品说明书",
+          "text": "药品说明书是载明药品成分、适应证、用法用量、禁忌、不良反应及注意事项等信息的正式文件。"
+        },
+        {
+          "category": "医学书籍",
+          "title": "医学书籍",
+          "text": "医学书籍是系统介绍医学理论、疾病知识和专业实践的出版物，为概念理解、术语规范和知识整理提供基础。"
+        },
+        {
+          "category": "医学文献",
+          "title": "医学文献",
+          "text": "医学文献是记录医学研究、观察结果和专业讨论的论文或报告，用于补充研究发现、证据背景及知识进展。"
+        }
+      ],
+      "context": "眼病/慢病病例记录"
+    },
+    "眼病史": {
+      "subtitle": "眼部疾病与诊疗经过",
+      "paragraphs": [
+        "本标准以眼病史为知识要素，记录眼病名称、眼别、起病与诊断时间、既往手术及治疗经过。"
+      ],
+      "resources": [
+        {
+          "category": "临床指南",
+          "title": "临床指南",
+          "text": "临床指南是围绕特定疾病或临床问题，综合研究证据与专业意见形成的指导性文件，用于规范诊疗决策、评估和管理。"
+        },
+        {
+          "category": "临床路径",
+          "title": "临床路径",
+          "text": "临床路径是针对特定疾病或诊疗过程制定的标准化流程，明确检查、治疗、护理与随访等环节的顺序和要求。"
+        },
+        {
+          "category": "临床数据",
+          "title": "临床数据",
+          "text": "临床数据是在诊疗、检查、治疗及随访过程中产生并记录的信息，包括病史、检验检查结果、影像、用药和转归等。"
+        },
+        {
+          "category": "药品说明书",
+          "title": "药品说明书",
+          "text": "药品说明书是载明药品成分、适应证、用法用量、禁忌、不良反应及注意事项等信息的正式文件。"
+        },
+        {
+          "category": "医学书籍",
+          "title": "医学书籍",
+          "text": "医学书籍是系统介绍医学理论、疾病知识和专业实践的出版物，为概念理解、术语规范和知识整理提供基础。"
+        },
+        {
+          "category": "医学文献",
+          "title": "医学文献",
+          "text": "医学文献是记录医学研究、观察结果和专业讨论的论文或报告，用于补充研究发现、证据背景及知识进展。"
+        }
+      ],
+      "context": "眼病/慢病病例记录"
+    },
+    "检验检查结果": {
+      "subtitle": "检查报告与结果关联",
+      "paragraphs": [
+        "本标准以检验检查结果为知识要素，记录项目、结果、单位、参考范围、采集或报告时间及异常标识。"
+      ],
+      "resources": [
+        {
+          "category": "临床指南",
+          "title": "临床指南",
+          "text": "临床指南是围绕特定疾病或临床问题，综合研究证据与专业意见形成的指导性文件，用于规范诊疗决策、评估和管理。"
+        },
+        {
+          "category": "临床路径",
+          "title": "临床路径",
+          "text": "临床路径是针对特定疾病或诊疗过程制定的标准化流程，明确检查、治疗、护理与随访等环节的顺序和要求。"
+        },
+        {
+          "category": "临床数据",
+          "title": "临床数据",
+          "text": "临床数据是在诊疗、检查、治疗及随访过程中产生并记录的信息，包括病史、检验检查结果、影像、用药和转归等。"
+        },
+        {
+          "category": "药品说明书",
+          "title": "药品说明书",
+          "text": "药品说明书是载明药品成分、适应证、用法用量、禁忌、不良反应及注意事项等信息的正式文件。"
+        },
+        {
+          "category": "医学书籍",
+          "title": "医学书籍",
+          "text": "医学书籍是系统介绍医学理论、疾病知识和专业实践的出版物，为概念理解、术语规范和知识整理提供基础。"
+        },
+        {
+          "category": "医学文献",
+          "title": "医学文献",
+          "text": "医学文献是记录医学研究、观察结果和专业讨论的论文或报告，用于补充研究发现、证据背景及知识进展。"
+        }
+      ],
+      "context": "眼病/慢病病例记录"
+    },
+    "主诉症状": {
+      "subtitle": "主诉与症状时序",
+      "paragraphs": [
+        "本标准以主诉症状为知识要素，记录主要不适、持续时间、眼别、变化趋势和伴随症状。"
+      ],
+      "resources": [
+        {
+          "category": "临床指南",
+          "title": "临床指南",
+          "text": "临床指南是围绕特定疾病或临床问题，综合研究证据与专业意见形成的指导性文件，用于规范诊疗决策、评估和管理。"
+        },
+        {
+          "category": "临床路径",
+          "title": "临床路径",
+          "text": "临床路径是针对特定疾病或诊疗过程制定的标准化流程，明确检查、治疗、护理与随访等环节的顺序和要求。"
+        },
+        {
+          "category": "临床数据",
+          "title": "临床数据",
+          "text": "临床数据是在诊疗、检查、治疗及随访过程中产生并记录的信息，包括病史、检验检查结果、影像、用药和转归等。"
+        },
+        {
+          "category": "药品说明书",
+          "title": "药品说明书",
+          "text": "药品说明书是载明药品成分、适应证、用法用量、禁忌、不良反应及注意事项等信息的正式文件。"
+        },
+        {
+          "category": "医学书籍",
+          "title": "医学书籍",
+          "text": "医学书籍是系统介绍医学理论、疾病知识和专业实践的出版物，为概念理解、术语规范和知识整理提供基础。"
+        },
+        {
+          "category": "医学文献",
+          "title": "医学文献",
+          "text": "医学文献是记录医学研究、观察结果和专业讨论的论文或报告，用于补充研究发现、证据背景及知识进展。"
+        }
+      ],
+      "context": "眼病/慢病病例记录"
+    },
+    "手术方式": {
+      "subtitle": "手术记录与操作信息",
+      "paragraphs": [
+        "本标准以手术方式为知识要素，记录术式、手术眼别、日期、相关器械及术中记录引用。"
+      ],
+      "resources": [
+        {
+          "category": "临床指南",
+          "title": "临床指南",
+          "text": "临床指南是围绕特定疾病或临床问题，综合研究证据与专业意见形成的指导性文件，用于规范诊疗决策、评估和管理。"
+        },
+        {
+          "category": "临床路径",
+          "title": "临床路径",
+          "text": "临床路径是针对特定疾病或诊疗过程制定的标准化流程，明确检查、治疗、护理与随访等环节的顺序和要求。"
+        },
+        {
+          "category": "临床数据",
+          "title": "临床数据",
+          "text": "临床数据是在诊疗、检查、治疗及随访过程中产生并记录的信息，包括病史、检验检查结果、影像、用药和转归等。"
+        },
+        {
+          "category": "药品说明书",
+          "title": "药品说明书",
+          "text": "药品说明书是载明药品成分、适应证、用法用量、禁忌、不良反应及注意事项等信息的正式文件。"
+        },
+        {
+          "category": "医学书籍",
+          "title": "医学书籍",
+          "text": "医学书籍是系统介绍医学理论、疾病知识和专业实践的出版物，为概念理解、术语规范和知识整理提供基础。"
+        },
+        {
+          "category": "医学文献",
+          "title": "医学文献",
+          "text": "医学文献是记录医学研究、观察结果和专业讨论的论文或报告，用于补充研究发现、证据背景及知识进展。"
+        }
+      ],
+      "context": "眼病/慢病病例记录"
+    },
+    "用药用量": {
+      "subtitle": "用药记录与剂量时序",
+      "paragraphs": [
+        "本标准以用药用量为知识要素，记录药名、剂型、规格、剂量、途径、频次及起止时间。"
+      ],
+      "resources": [
+        {
+          "category": "临床指南",
+          "title": "临床指南",
+          "text": "临床指南是围绕特定疾病或临床问题，综合研究证据与专业意见形成的指导性文件，用于规范诊疗决策、评估和管理。"
+        },
+        {
+          "category": "临床路径",
+          "title": "临床路径",
+          "text": "临床路径是针对特定疾病或诊疗过程制定的标准化流程，明确检查、治疗、护理与随访等环节的顺序和要求。"
+        },
+        {
+          "category": "临床数据",
+          "title": "临床数据",
+          "text": "临床数据是在诊疗、检查、治疗及随访过程中产生并记录的信息，包括病史、检验检查结果、影像、用药和转归等。"
+        },
+        {
+          "category": "药品说明书",
+          "title": "药品说明书",
+          "text": "药品说明书是载明药品成分、适应证、用法用量、禁忌、不良反应及注意事项等信息的正式文件。"
+        },
+        {
+          "category": "医学书籍",
+          "title": "医学书籍",
+          "text": "医学书籍是系统介绍医学理论、疾病知识和专业实践的出版物，为概念理解、术语规范和知识整理提供基础。"
+        },
+        {
+          "category": "医学文献",
+          "title": "医学文献",
+          "text": "医学文献是记录医学研究、观察结果和专业讨论的论文或报告，用于补充研究发现、证据背景及知识进展。"
+        }
+      ],
+      "context": "眼病/慢病病例记录"
+    },
+    "医学影像": {
+      "subtitle": "影像对象与临床关联",
+      "paragraphs": [
+        "本标准以医学影像为知识要素，记录影像模态、眼别、采集时间、设备、质量信息和文件引用。"
+      ],
+      "resources": [
+        {
+          "category": "临床指南",
+          "title": "临床指南",
+          "text": "临床指南是围绕特定疾病或临床问题，综合研究证据与专业意见形成的指导性文件，用于规范诊疗决策、评估和管理。"
+        },
+        {
+          "category": "临床路径",
+          "title": "临床路径",
+          "text": "临床路径是针对特定疾病或诊疗过程制定的标准化流程，明确检查、治疗、护理与随访等环节的顺序和要求。"
+        },
+        {
+          "category": "临床数据",
+          "title": "临床数据",
+          "text": "临床数据是在诊疗、检查、治疗及随访过程中产生并记录的信息，包括病史、检验检查结果、影像、用药和转归等。"
+        },
+        {
+          "category": "药品说明书",
+          "title": "药品说明书",
+          "text": "药品说明书是载明药品成分、适应证、用法用量、禁忌、不良反应及注意事项等信息的正式文件。"
+        },
+        {
+          "category": "医学书籍",
+          "title": "医学书籍",
+          "text": "医学书籍是系统介绍医学理论、疾病知识和专业实践的出版物，为概念理解、术语规范和知识整理提供基础。"
+        },
+        {
+          "category": "医学文献",
+          "title": "医学文献",
+          "text": "医学文献是记录医学研究、观察结果和专业讨论的论文或报告，用于补充研究发现、证据背景及知识进展。"
+        }
+      ],
+      "context": "眼病/慢病病例记录"
+    }
+  }
+};
+
+    function renderGraphSchema(item, code, definition) {
+      const host = document.getElementById('drawerBody');
+      const schema = buildGraphJsonSchema(definition, code, item.title, graphSourceTypes);
+      const example = buildGraphSchemaExample(definition, code);
+      const entityRows = Object.entries(definition.entities).map(([type, entity]) => {
+        const fields = Object.keys(entity.fields || {}).map(field => {
+          const rule = schema.$defs[type].properties[field];
+          const dataType = [rule.type].flat().join(' / ');
+          const required = entity.required?.includes(field) ? ' · 必填' : '';
+          return `<span>${escapeHtml(rule.description)} <code>${field}</code> · ${dataType}${required}</span>`;
+        });
+        return `<tr><td>${entity.label}<br><code>${type}</code></td><td><div class="graph-schema-fields">${fields.join('') || '共用字段'}</div></td></tr>`;
+      }).join('');
+      const relationRows = definition.relations.map(([requirement, predicate, from, to, mapping, ordered]) => `
+        <tr>
+          <td>${requirement}</td>
+          <td>${definition.entities[from].label} → ${definition.entities[to].label}<br><code>${predicate}</code>${ordered ? '<br>就诊顺序 sequence · 整数 · 必填' : ''}</td>
+          <td>${mapping}</td>
+        </tr>`).join('');
+      const jsonPanel = (label, value, suffix) => `
+        <details>
+          <summary>${label}</summary>
+          <pre tabindex="0"><code>${escapeHtml(JSON.stringify(value, null, 2))}</code></pre>
+          <button class="btn btn-sm" type="button" data-schema-download="${suffix}">下载${label}</button>
+        </details>`;
+
+      host.innerHTML = `
+        <div class="graph-schema">
+          <section class="graph-knowledge-intro">
+            <h3>眼病/慢病知识图谱 Schema</h3>
+            <p>需规第 ${Number(code.slice(-2))} 项</p>
+            <p>${definition.mapping}</p>
+          </section>
+          <section>
+            <h4>实体类型与属性</h4>
+            <p>每个实体必填 <code>id</code>（标识）、<code>type</code>（类型）和 <code>name</code>（名称）。可附实体说明、源图谱标识和源实体标识。</p>
+            <div class="graph-schema-table" tabindex="0" role="region" aria-label="实体与属性表">
+              <table><thead><tr><th scope="col">实体类型</th><th scope="col">专有属性</th></tr></thead><tbody>${entityRows}</tbody></table>
+            </div>
+          </section>
+          <section>
+            <h4>关系定义与需规映射</h4>
+            <div class="graph-schema-table" tabindex="0" role="region" aria-label="关系与需规映射表">
+              <table><thead><tr><th scope="col">需规要素</th><th scope="col">起点 → 终点 / 关系类型</th><th scope="col">来源映射规则</th></tr></thead><tbody>${relationRows}</tbody></table>
+            </div>
+          </section>
+          <section>
+            <h4>证据与校验</h4>
+            <ul>
+              <li>每条关系应记录资料类型、资料标识和证据位置。资料类型可选 ${graphSourceTypes.join('、')}。</li>
+              <li>JSON Schema 校验必填字段、属性类型、关系方向及允许的端点类型。</li>
+              <li>入库时另行检查实体标识在同一图谱内唯一，关系两端可解析，实际实体类型与声明类型一致。</li>
+              ${definition.check ? `<li>${definition.check}</li>` : ''}
+            </ul>
+          </section>
+          ${jsonPanel('结构示例 JSON', example, 'example.json')}
+          ${jsonPanel('JSON Schema', schema, 'schema.json')}
+        </div>`;
+
+      const downloads = { 'schema.json': schema, 'example.json': example };
+      host.querySelectorAll('[data-schema-download]').forEach(button => {
+        button.onclick = () => {
+          const suffix = button.dataset.schemaDownload;
+          const blob = new Blob([JSON.stringify(downloads[suffix], null, 2) + '\n'], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.href = url;
+          link.download = `${code}.${suffix}`;
+          document.body.append(link);
+          link.click();
+          link.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+        };
+      });
+    }
+
+    function renderGraphKnowledgeCards(item) {
+      const host = document.getElementById('drawerBody');
+      host.innerHTML = '<div class="graph-knowledge-grid"></div>';
+      const grid = host.firstElementChild;
+      item.dimensions.forEach((name, index) => {
+        const knowledge = (item.knowledgeContent || graphKnowledgeContent[item.id])[name];
+        const card = document.createElement('article');
+        card.className = 'graph-knowledge-card';
+        const badge = document.createElement('span');
+        badge.className = 'graph-knowledge-badge';
+        badge.textContent = '知识要素标准';
+        const heading = document.createElement('h3');
+        heading.textContent = name;
+        const context = document.createElement('p');
+        context.className = 'sub';
+        context.textContent = item.title + ' · ' + item.code;
+        const subtitle = document.createElement('strong');
+        subtitle.textContent = knowledge.subtitle;
+        const preview = document.createElement('p');
+        preview.className = 'graph-knowledge-preview';
+        preview.textContent = knowledge.paragraphs[0] || '标准正文尚未填写';
+        const topics = document.createElement('div');
+        topics.className = 'graph-knowledge-tags';
+        knowledge.resources.slice(0,3).forEach(resource => {
+          const tag = document.createElement('span');
+          tag.textContent = resource.category;
+          topics.append(tag);
+        });
+        const footer = document.createElement('div');
+        footer.className = 'graph-knowledge-footer';
+        const count = document.createElement('span');
+        count.textContent = '6 类来源类型';
+        const button = document.createElement('button');
+        button.className = 'btn primary';
+        button.type = 'button';
+        button.textContent = '查看详情';
+        button.onclick = () => renderGraphKnowledgeText(item, index);
+        footer.append(count, button);
+        card.append(badge, heading, context, subtitle, preview, topics, footer);
+        grid.append(card);
+      });
+    }
+
+    function renderGraphKnowledgeText(item, index) {
+      const name = item.dimensions[index];
+      const knowledge = (item.knowledgeContent || graphKnowledgeContent[item.id])[name];
+      const host = document.getElementById('drawerBody');
+      host.replaceChildren();
+      const back = document.createElement('button');
+      back.className = 'btn';
+      back.textContent = '返回卡片列表';
+      back.onclick = () => renderGraphKnowledgeCards(item);
+      const badge = document.createElement('span');
+      badge.className = 'graph-knowledge-badge';
+      badge.textContent = item.title + ' · ' + name;
+      const heading = document.createElement('h3');
+      heading.textContent = name;
+      const summary = document.createElement('section');
+      summary.className = 'graph-knowledge-intro';
+      const standardTitle = document.createElement('h4');
+      standardTitle.textContent = name + '标准 · ' + knowledge.context;
+      summary.append(standardTitle);
+      knowledge.paragraphs.forEach(text => {
+        const paragraph = document.createElement('p');
+        paragraph.textContent = text;
+        summary.append(paragraph);
+      });
+      host.append(back, badge, heading, summary);
+      const resourcesCard = document.createElement('section');
+      resourcesCard.className = 'graph-resources-card';
+      resourcesCard.setAttribute('aria-label', '来源材料');
+      if (knowledge.resources.length) host.append(resourcesCard);
+      Object.entries(graphSourceDefinitions).forEach(([categoryName, definition]) => {
+        const section = document.createElement('section');
+        section.className = 'graph-resource-section';
+        const title = document.createElement('h4');
+        title.textContent = categoryName;
+        const paragraph = document.createElement('p');
+        paragraph.className = 'graph-knowledge-text';
+        paragraph.textContent = knowledge.sourceConcepts?.[categoryName] || definition;
+        section.append(title, paragraph);
+        resourcesCard.append(section);
+      });
+    }
+
     function openStandardDetail(id) {
       const item = standardItems.find(r => r.id === id);
       if (!item) return;
@@ -3891,11 +5996,41 @@
       document.getElementById('drawerStatus').className = `state-chip ${sysStatusClass(item.status)}`;
       document.getElementById('drawerTitle').textContent = item.title;
 
+      const graph = item.group === '眼病/慢病知识图谱Schema标准';
+      const graphDetailNav = document.getElementById('graphDetailNav');
+      graphDetailNav.hidden = true;
+      document.getElementById('standardDetailDrawer').classList.toggle('graph-detail-view', graph);
+      document.querySelectorAll('#standardDetailDrawer .drawer-foot button').forEach(button => {
+        if (button.getAttribute('onclick') === 'closeStandardDetail()' || button.getAttribute('onclick') === 'copyClausesText()') button.hidden = graph;
+      });
       const drawerDocButton = document.getElementById('drawerDocButton');
       if (drawerDocButton) {
         const published = item.status === '已发布';
+        drawerDocButton.textContent = graph ? '查看标准文档' : '生成标准文档';
         drawerDocButton.disabled = !published;
-        drawerDocButton.title = published ? '生成供开发人员参考的标准文档' : '标准发布后才能生成标准文档';
+        drawerDocButton.title = published ? (graph ? '查看标准文档' : '生成供开发人员参考的标准文档') : '标准发布后才能生成标准文档';
+      }
+
+      if (graph) {
+        const code = item.graphTypeId || item.id;
+        const definition = graphSchemaDefinitions[code];
+        const knowledgeButton = document.getElementById('graphKnowledgeViewButton');
+        const schemaButton = document.getElementById('graphSchemaViewButton');
+        function selectGraphView(showSchema) {
+          knowledgeButton.setAttribute('aria-pressed', String(!showSchema));
+          schemaButton.setAttribute('aria-pressed', String(showSchema));
+          if (showSchema) renderGraphSchema(item, code, definition);
+          else renderGraphKnowledgeCards(item);
+          document.getElementById('drawerBody').scrollTop = 0;
+        }
+        graphDetailNav.hidden = !definition;
+        knowledgeButton.onclick = () => selectGraphView(false);
+        schemaButton.onclick = () => selectGraphView(true);
+        selectGraphView(false);
+        document.getElementById('drawerMask').classList.add('open');
+        document.getElementById('standardDetailDrawer').classList.add('open');
+        document.getElementById('standardDetailDrawer').setAttribute('aria-hidden', 'false');
+        return;
       }
 
       function getClauseTypeTag(type) {
@@ -4079,6 +6214,14 @@
       ];
     }
     function standardDocClauseBlocks(item) {
+      if (item.group === '眼病/慢病知识图谱Schema标准') {
+        const content = item.knowledgeContent || graphKnowledgeContent[item.id];
+        return item.dimensions.map(name => ({
+          title:name,
+          rows:[['标准介绍', content[name].paragraphs.join('\n\n')], ...Object.entries(graphSourceDefinitions).map(([category,definition]) => [category, content[name].sourceConcepts?.[category] || definition])]
+        }));
+      }
+
       return (item.clauses || []).map((clause, index) => {
         const cfg = getTypeConfig(clause.type) || { fields: {} };
         const fields = getVisibleClauseFields(clause).filter(field => field.config.label);
@@ -4136,9 +6279,30 @@
       ]);
     }
     function standardDocFileName(item, extension) { return `${item.code || item.id}-${item.title || '标准文档'}.${extension}`.replace(/[\\/:*?"<>|]/g, '_'); }
+    const graphDocumentFiles = {
+  "STD-MED-10": "assets/知识图谱标准文档/眼病／慢病疾病知识图谱标准.docx",
+  "STD-MED-11": "assets/知识图谱标准文档/眼病／慢病药物知识图谱标准.docx",
+  "STD-MED-12": "assets/知识图谱标准文档/眼病／慢病检验检查知识图谱标准.docx",
+  "STD-MED-13": "assets/知识图谱标准文档/眼病／慢病手术操作知识图谱标准.docx",
+  "STD-MED-14": "assets/知识图谱标准文档/眼病／慢病病历知识图谱标准.docx"
+};
     function openStandardDocument(id) {
       const item = standardItems.find(record => record.id === id);
       if (!item) return;
+      if (item.group === '眼病/慢病知识图谱Schema标准') {
+        const path = graphDocumentFiles[item.graphTypeId || item.id];
+        if (!path) {
+          sysShowToast('该图谱尚未关联标准文档');
+          return;
+        }
+        const link = document.createElement('a');
+        link.href = path.split('/').map(segment => encodeURIComponent(segment)).join('/');
+        link.download = path.split('/').pop();
+        document.body.append(link);
+        link.click();
+        link.remove();
+        return;
+      }
       if (item.status !== '已发布') { sysShowToast('标准发布后才能生成标准文档'); return; }
       activeDocId = id;
       document.getElementById('stdDocTitle').textContent = `${item.title} · 标准文档`;
@@ -4201,6 +6365,100 @@
       if (panel && panel.classList.contains('show')) closeStandardDocument();
     });
 
+    const graphGroupName = '眼病/慢病知识图谱Schema标准';
+    const graphSourceTypes = ['临床指南', '临床路径', '临床数据', '药品说明书', '医学书籍', '医学文献'];
+    const graphTypes = Object.keys(graphKnowledgeContent).map(id => {
+      const standard = standardItems.find(item => item.id === id);
+      return {id, title:standard.title, elements:[...standard.dimensions]};
+    });
+    let graphFormDrafts = {};
+    let activeGraphElement = '';
+    function isGraphForm() { return document.getElementById('standardGroup').value === graphGroupName; }
+    function graphFormData() {
+      return graphFormDrafts[document.getElementById('graphTypeSelect').value];
+    }
+    function initializeGraphForm(item) {
+      graphFormDrafts = {};
+      graphTypes.forEach(type => {
+        const stored = item && (item.graphTypeId || item.id) === type.id ? (item.knowledgeContent || graphKnowledgeContent[item.id]) : null;
+        graphFormDrafts[type.id] = Object.fromEntries(type.elements.map(name => [name, stored?.[name] ? deepCopy(stored[name]) : {
+          subtitle:name + '标准', context:'', paragraphs:[], resources:[]
+        }]));
+      });
+      Object.values(graphFormDrafts).forEach(content => {
+        Object.values(content).forEach(entry => {
+          entry.sourceConcepts = {...graphSourceDefinitions, ...entry.sourceConcepts};
+        });
+      });
+      const select = document.getElementById('graphTypeSelect');
+      select.innerHTML = graphTypes.map(type => '<option value="' + type.id + '">' + type.title + '</option>').join('');
+      select.value = item?.graphTypeId || (graphKnowledgeContent[item?.id] ? item.id : graphTypes[0].id);
+      activeGraphElement = graphTypes.find(type => type.id === select.value).elements[0];
+    }
+    function syncGraphElement() {
+      const editor = document.getElementById('graphElementEditor');
+      if (!editor.querySelector('[data-graph-body]')) return;
+      const entry = graphFormData()[activeGraphElement];
+      entry.subtitle = editor.querySelector('[data-graph-subtitle]').value.trim();
+      entry.context = editor.querySelector('[data-graph-context]').value.trim();
+      entry.paragraphs = editor.querySelector('[data-graph-body]').value.split(/\n\s*\n/).map(text => text.trim()).filter(Boolean);
+      entry.sourceConcepts = Object.fromEntries([...editor.querySelectorAll('[data-source-concept]')].map(input => [input.dataset.sourceConcept,input.value.trim()]));
+    }
+    function renderGraphElement() {
+      const draft = graphFormData();
+      const names = Object.keys(draft);
+      const select = document.getElementById('graphElementSelect');
+      select.innerHTML = names.map(name => '<option>' + escapeHtml(name) + '</option>').join('');
+      select.value = activeGraphElement;
+      const entry = draft[activeGraphElement];
+      document.getElementById('graphElementEditor').innerHTML =
+        '<div class="form-grid"><label>卡片摘要标题<input data-graph-subtitle value="' + escapeHtml(entry.subtitle) + '"></label>' +
+        '<label>适用疾病或场景<input data-graph-context value="' + escapeHtml(entry.context) + '"></label></div>' +
+        '<label>标准介绍 <span class="required-mark">*</span><textarea data-graph-body rows="3" placeholder="简要介绍该知识要素的规范内容">' + escapeHtml(entry.paragraphs.join('\n\n')) + '</textarea></label>' +
+        '<h3>来源类型说明</h3>' + graphSourceTypes.map(category =>
+          '<section class="graph-material-group"><h4>' + category + '</h4><label>概念说明<textarea data-source-concept="' + category + '" rows="3">' + escapeHtml(entry.sourceConcepts?.[category] ?? graphSourceDefinitions[category]) + '</textarea></label></section>'
+        ).join('');
+    }
+
+    function syncGraphFormMode() {
+      const graph = isGraphForm();
+      document.getElementById('graphTypeField').hidden = !graph;
+      document.getElementById('graphKnowledgePanel').hidden = !graph || standardFormState.step !== 2;
+      document.getElementById('standardClausesPanel').hidden = graph || standardFormState.step !== 2;
+      document.getElementById('formStepClauses').textContent = graph ? '2 知识要素与来源类型' : '2 细化标准条款与质控规则';
+      document.getElementById('nextStepButton').textContent = graph ? '下一步：知识内容 →' : '下一步：条款配置 →';
+      if (graph && !document.getElementById('standardName').value.trim()) document.getElementById('standardName').value = graphTypes.find(type => type.id === document.getElementById('graphTypeSelect').value).title;
+      if (graph && standardFormState.step === 2) renderGraphElement();
+    }
+    function collectGraphStandard(status) {
+      syncGraphElement();
+      if (status === '待审核') {
+        for (const [name,entry] of Object.entries(graphFormData())) {
+          if (!entry.paragraphs.length || graphSourceTypes.some(category => !entry.sourceConcepts?.[category]?.trim())) {
+            activeGraphElement = name;
+            renderGraphElement();
+            document.getElementById('graphFormError').textContent = '请填写「' + name + '」的简短标准介绍及六类来源类型说明。';
+            return null;
+          }
+        }
+      }
+      const type = graphTypes.find(type => type.id === document.getElementById('graphTypeSelect').value);
+      const knowledge = deepCopy(graphFormData());
+      Object.values(knowledge).forEach(entry => { entry.resources = graphSourceTypes.map(category => ({category,title:category,text:entry.sourceConcepts[category]})); });
+      const id = standardFormState.editingId || 'STD-GRAPH-' + Date.now();
+      return {
+        id, code:document.getElementById('standardCode').value.trim() || id,
+        domain:document.getElementById('standardDomain').value, system:document.getElementById('standardSystem').value,
+        group:graphGroupName, title:document.getElementById('standardName').value.trim(),
+        owner:document.getElementById('standardOwner').value.trim(), version:document.getElementById('standardVersion').value.trim(),
+        scope:document.getElementById('standardScope').value.trim(), desc:document.getElementById('standardDesc').value.trim(),
+        status, graphTypeId:type.id, knowledgeContent:knowledge, dimensions:Object.keys(knowledge),
+        clauses:Object.entries(knowledge).map(([name,entry]) => ({type:name,content:entry.paragraphs.join('\n\n') + '\n\n' + entry.resources.map(r => '来源类型 · ' + r.category + '\n概念说明 · ' + r.text).join('\n\n'),parameter:'',unit:'',method:''})),
+        output:'知识要素简短介绍与来源类型概念说明',
+        source:document.getElementById('standardSystem').value + ' ＞ ' + graphGroupName
+      };
+    }
+
     // 表单抽屉与联动（简洁2步）
     function openStandardForm(id) {
       closeStandardDetail();
@@ -4220,7 +6478,8 @@
       document.getElementById('standardScope').value = item?.scope || '';
       document.getElementById('standardDesc').value = item?.desc || '';
 
-      standardFormState.clauses = item?.clauses || getDefaultClausesForCurrentGroup();
+      initializeGraphForm(item);
+      standardFormState.clauses = deepCopy(item?.clauses || getDefaultClausesForCurrentGroup());
       renderClauseEditRows(standardFormState.clauses);
 
       renderFormStep();
@@ -4269,6 +6528,7 @@
       document.getElementById('nextStepButton').hidden = !isBasics;
       document.getElementById('saveDraftButton').hidden = isBasics;
       document.getElementById('submitReviewButton').hidden = isBasics;
+      syncGraphFormMode();
     }
 
     function nextStandardFormStep() {
@@ -4292,6 +6552,7 @@
     }
 
     function prevStandardFormStep() {
+      if (isGraphForm()) syncGraphElement();
       standardFormState.step = 1;
       renderFormStep();
     }
@@ -4487,6 +6748,7 @@
     }
 
     function collectFormData(status) {
+      if (isGraphForm()) return collectGraphStandard(status);
       const id = standardFormState.editingId || `STD-CUSTOM-${Date.now()}`;
       const code = document.getElementById('standardCode').value.trim() || id;
       const domain = document.getElementById('standardDomain').value;
@@ -4530,6 +6792,7 @@
 
     function saveStandardDraft() {
       const data = collectFormData('待制定');
+      if (!data) return;
       upsertStandard(data);
       closeStandardForm();
       sysShowToast(`标准草稿已保存：${data.title}`);
@@ -4537,6 +6800,7 @@
 
     function submitStandardForReview() {
       const data = collectFormData('待审核');
+      if (!data) return;
       upsertStandard(data);
       closeStandardForm();
       sysShowToast(`标准已提交评审发布：${data.title}`);
@@ -4556,6 +6820,10 @@
 
     function updateMetrics() {
       document.getElementById('metricTotal').textContent = standardItems.length;
+      document.querySelectorAll('.domain-tab').forEach(button => {
+        const total = button.dataset.domain === '全部' ? standardItems.length : countBy(item => item.domain === button.dataset.domain);
+        button.textContent = (button.dataset.domain === '全部' ? '全部标准' : button.dataset.domain) + ' (' + total + ')';
+      });
       document.getElementById('metricLife').textContent = countBy(r => r.domain === '生命医学主题库');
       document.getElementById('metricGroups').textContent = new Set(standardItems.map(r => r.group)).size;
       document.getElementById('metricPublished').textContent = countBy(r => r.status === '已发布');
@@ -4582,13 +6850,25 @@
     const standardGroup = document.getElementById('standardGroup');
     standardGroup.addEventListener('change', resetClauseRowsForGroup);
 
+    document.getElementById('graphElementSelect').onchange = event => {
+      syncGraphElement();
+      activeGraphElement = event.target.value;
+      document.getElementById('graphFormError').textContent = '';
+      renderGraphElement();
+    };
+    document.getElementById('graphTypeSelect').onchange = event => {
+      const type = graphTypes.find(type => type.id === event.target.value);
+      activeGraphElement = type.elements[0];
+      document.getElementById('standardName').value = type.title;
+      if (standardFormState.step === 2) renderGraphElement();
+    };
     // 初始化运行
     updateMetrics();
     renderCatalog();
     renderStandardList();
-  
 
-    
+
+
 
 
   </script>

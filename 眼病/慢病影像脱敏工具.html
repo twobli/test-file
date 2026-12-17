@@ -72,6 +72,7 @@ select,.input{padding:9px 12px;border:1px solid #d9d9d9;border-radius:4px;backgr
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
 .field label{display:block;margin-bottom:6px;color:var(--text);font-size:12px}
 .field input,.field select{width:100%;padding:8px 10px;border:1px solid #d9d9d9;border-radius:4px;background:#fff}
+.rule-description{margin:0;padding:9px 10px;border:1px solid #d9d9d9;border-radius:4px;background:#f5f7fa;color:var(--text);font-size:13px;line-height:1.65}
 .full{grid-column:1/-1}
 .required{color:var(--red)}
 .chips{display:flex;gap:10px;flex-wrap:wrap}
@@ -238,12 +239,13 @@ select,.input{padding:9px 12px;border:1px solid #d9d9d9;border-radius:4px;backgr
         <div style="display:flex;justify-content:space-between;margin-bottom:8px"><span>批次进度</span><b id="changePct">0%</b></div>
         <div class="progress" style="height:10px"><i id="changeBar" style="width:0%"></i></div>
       </div></div>
+      <div class="card hidden" id="maskResult" style="margin-bottom:18px"></div>
       <div class="card" id="compareCard" style="margin-bottom:18px;display:none"><div class="card-head"><h2>脱敏前后对比</h2><span class="sub" id="compareSub">—</span></div><div class="card-body" id="compareBody"></div></div>
       <div class="card" id="exportCard" style="display:none"><div class="card-head"><h2>本地导出</h2><span class="sub">按用途选择导出方案；结果仅写入本机文件系统，不联网、不对外提供接口</span></div><div class="card-body">
-        <div class="field" style="margin-bottom:14px"><label>导出方案（决定脱敏强度与数据范围）</label>
+        <div class="field" style="margin-bottom:14px"><label>导出用途</label>
           <div class="chips" id="exportSchemeChips">
             <div class="chip" data-scheme="research">内部科研使用</div>
-            <div class="chip" data-scheme="external">对外提供（深度脱敏）</div>
+            <div class="chip" data-scheme="external">对外提供</div>
           </div>
         </div>
         <div class="form-grid">
@@ -252,7 +254,7 @@ select,.input{padding:9px 12px;border:1px solid #d9d9d9;border-radius:4px;backgr
         </div>
         <div class="table-wrap" style="margin-top:14px"><table class="table" style="min-width:640px"><thead><tr><th>导出方案</th><th>脱敏强度</th><th>数据范围</th></tr></thead><tbody>
           <tr><td>内部科研使用</td><td>标准脱敏（遮盖标注区域）</td><td>科研分析所需的最小字段</td></tr>
-          <tr><td>对外提供（深度脱敏）</td><td>深度脱敏（标注区域整体遮盖/裁除，图像边缘一并处理）</td><td>对外共享允许的最小必要数据</td></tr>
+          <tr><td>对外提供</td><td>深度脱敏（标注区域整体遮盖/裁除，图像边缘一并处理）</td><td>对外共享允许的最小必要数据</td></tr>
         </tbody></table></div>
         <div class="row-actions" style="justify-content:flex-end;margin-top:16px"><button class="btn primary" id="genExportBtn">生成本地导出</button></div>
       </div></div>
@@ -280,6 +282,10 @@ select,.input{padding:9px 12px;border:1px solid #d9d9d9;border-radius:4px;backgr
     <div class="field"><label><span class="required">*</span> 数据模态</label><select id="annotModality"><option>眼底彩照</option><option>OCT</option><option>OCTA</option><option>眼前节照相</option></select></div>
     <div class="field"><label><span class="required">*</span> 分辨率</label><input id="annotResolution" placeholder="如 2124×2056"></div>
     <div class="field full"><label><span class="required">*</span> 来源设备</label><input id="annotDevice" placeholder="如 眼底相机 A"></div>
+    <div class="field full" role="group" aria-labelledby="sensitiveDiscoveryLabel">
+      <label id="sensitiveDiscoveryLabel">敏感数据发现规则</label>
+      <p class="rule-description">原始影像和病历信息录入后，自动扫描患者姓名、身份证号码等身份信息、联系电话、家庭住址，并识别命中的信息类型和所在位置。脱敏时移除命中的敏感字段，对影像上含有这些信息的文字水印进行遮盖或裁剪。</p>
+    </div>
   </div>
   <div class="field" style="margin-bottom:12px"><label>处理方式</label><div class="chips" id="methodChips">
     <div class="chip" data-method="box">标注框 mask</div>
@@ -297,6 +303,20 @@ select,.input{padding:9px 12px;border:1px solid #d9d9d9;border-radius:4px;backgr
   </div>
 </div><div class="modal-foot"><button class="btn" id="annotCancel">取消</button><button class="btn primary" id="annotSave">保存标注</button></div></div></div>
 
+<div class="modal" id="maskChoiceModal" role="dialog" aria-modal="true" aria-labelledby="maskChoiceTitle">
+  <div class="modal-box">
+    <div class="modal-head"><h3 id="maskChoiceTitle">选择脱敏方式</h3><button class="close" id="maskChoiceClose" aria-label="关闭">×</button></div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <label class="alert"><input type="radio" name="maskMode" value="full" checked> <b>完全脱敏</b><br>执行本批次全部类型的已保存标注与裁边规则。</label>
+        <label class="alert"><input type="radio" name="maskMode" value="partial"> <b>局部脱敏</b><br>按影像类型框选需要遮盖的局部区域，保留其他区域。</label>
+      </div>
+      <div id="partialMaskConfig" hidden></div>
+      <p id="maskChoiceError" role="alert" style="color:#cf1322"></p>
+    </div>
+    <div class="modal-foot"><button class="btn" id="maskChoiceCancel">取消</button><button class="btn primary" id="maskChoiceConfirm">确认执行</button></div>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -463,12 +483,13 @@ function renderScanDetail(id){
 }
 $('#scanToChange').onclick=()=>{if(!currentScanId)return;const task=changeTasks.find(t=>t.scanId===currentScanId);if(task){go('change');renderChangeDetail(task.id);}};
 
-function buildCompareHtml(scan){
-  const withLib=scan.types.map(t=>({t,lib:typeLibrary[t.key]})).filter(x=>x.lib);
-  const boxItem=withLib.find(x=>x.lib.method==='box'&&x.lib.boxes.length);
+function buildCompareHtml(scan,task){
+  const withLib=scan.types.map(t=>({t,lib:task.rulesSnapshot?task.rulesSnapshot[t.key]:typeLibrary[t.key]})).filter(x=>x.lib);
+  const boxItems=withLib.filter(x=>x.lib.method==='box'&&x.lib.boxes.length);
+  const boxItem=boxItems[0];
   const cropItem=withLib.find(x=>x.lib.method==='fundus-crop');
   let html='';
-  if(boxItem){
+  for(const boxItem of boxItems){
     const before=boxItem.lib.boxes.map(b=>'<span class="phi" style="left:'+b.x+'%;top:'+b.y+'%;width:'+b.w+'%;height:'+b.h+'%;display:flex;align-items:center;justify-content:center">'+(b.label||'PHI')+'</span>').join('');
     const after=boxItem.lib.boxes.map(b=>'<span class="mask" style="left:'+b.x+'%;top:'+b.y+'%;width:'+b.w+'%;height:'+b.h+'%;display:flex;align-items:center;justify-content:center">MASK</span>').join('');
     html+='<div class="compare"><div class="image"><span class="image-label">脱敏前</span><div class="vessels"></div>'+before+'</div><div class="image"><span class="image-label">脱敏后</span><div class="vessels"></div>'+after+'</div></div><p class="sub" style="margin-top:10px">类型：'+boxItem.lib.resolution+' · '+boxItem.lib.device+' — 按已保存标注框位置遮盖</p>';
@@ -483,7 +504,7 @@ function renderChangeDetail(id){
   currentChangeId=id;const task=changeTasks.find(x=>x.id===id);const scan=scanBatches.find(s=>s.id===task.scanId);
   const pendingTypes=scan.types.filter(t=>!typeLibrary[t.key]);
   const status=taskDisplayStatus(task);
-  $('#changeDetailSub').textContent=task.id+' · '+scan.modality+' · 关联扫描 '+scan.id;
+  $('#changeDetailSub').textContent=task.id+' · '+scan.modality+' · 关联扫描 '+scan.id+(task.maskMode?' · '+maskModeLabel(task):'');
   const tag=$('#changeStateTag');tag.textContent=status;tag.className='tag '+changeStatusCls[status];
   $('#changeTypeList').innerHTML=scan.types.map(t=>{
     const meta=typeMeta(t),st=typeStatusInfo(t.key),color=modalityColor(meta.modality);
@@ -499,11 +520,20 @@ function renderChangeDetail(id){
   else if(pendingTypes.length){btn.textContent='一键执行脱敏';btn.disabled=true;btn.title='请先完成全部类型标注';}
   else{btn.textContent='一键执行脱敏';btn.disabled=false;btn.title='';}
   const done=task.stage==='done';
+  $('#maskResult').classList.toggle('hidden',!done);
   $('#compareCard').style.display=done?'':'none';
   $('#exportCard').style.display=done?'':'none';
   if(done){
-    $('#compareBody').innerHTML=buildCompareHtml(scan);
-    $('#compareSub').textContent=scan.id+' · 已应用规则库中的标注/裁边设置';
+    $('#compareBody').innerHTML=buildCompareHtml(scan,task);
+    $('#compareSub').textContent=scan.id+' · '+(task.maskMode==='partial'?'局部区域遮盖结果':'完整规则执行结果');
+    const partial=task.maskMode==='partial';
+    const rules=task.rulesSnapshot||Object.fromEntries(scan.types.map(t=>[t.key,typeLibrary[t.key]]));
+    $('#maskResult').innerHTML='<div class="card-head"><h2>'+maskModeLabel(task)+' · 处理完成</h2></div><div class="card-body"><p>'+ (partial?'已遮盖本次框选区域，其他影像区域保留。':'已执行全部匹配规则，包括标注区域遮盖及已配置的裁边处理。')+'</p><div class="rule-list">'+scan.types.map(t=>{
+      const rule=rules[t.key];
+      return '<div class="rule"><div><h4>'+rule.resolution+' · '+rule.device+'</h4><p>'+fmtNum(t.count)+' 张 · '+(rule.method==='fundus-crop'?'裁边 / FOV 提取':rule.boxes.length+' 个区域遮盖')+'</p></div></div>';
+    }).join('')+'</div>'+(partial?'<div class="alert warn" style="margin-top:12px">请核对保留区域中的信息，再选择导出用途。</div>':'')+'</div>';
+    $('#exportSchemeChips').closest('.field').querySelector('label').textContent='导出用途';
+    $('#exportCard .table-wrap').style.display='none';
     $$('#exportSchemeChips .chip').forEach(c=>c.classList.toggle('on',c.dataset.scheme===task.exportScheme));
     if($('#exportFormat'))$('#exportFormat').value=task.exportFormat||'PNG';
     if($('#exportPath'))$('#exportPath').value=task.exportPath||'尚未生成';
@@ -662,19 +692,109 @@ $('#annotSave').onclick=()=>{
 };
 
 /* ---------- 一键执行脱敏 ---------- */
+let maskChoiceTaskId=null;
+let partialRegions={};
+let maskChoiceTrigger=null;
+function maskModeLabel(task){return task.maskMode==='partial'?'局部脱敏':'完全脱敏'}
+function closeMaskChoice(){
+  $('#maskChoiceModal').classList.remove('open');
+  if(maskChoiceTrigger)maskChoiceTrigger.focus();
+}
+$('#maskChoiceClose').onclick=closeMaskChoice;
+$('#maskChoiceCancel').onclick=closeMaskChoice;
+$('#maskChoiceModal').onclick=event=>{if(event.target.id==='maskChoiceModal')closeMaskChoice()};
+document.addEventListener('keydown',event=>{if(event.key==='Escape')closeMaskChoice()});
+function renderPartialConfig(){
+  const scan=scanBatches.find(s=>s.id===changeTasks.find(t=>t.id===maskChoiceTaskId).scanId);
+  const area=$('#partialMaskConfig');
+  area.innerHTML='<p>在每种影像的样例上拖拽画框。每种类型至少框选一个区域。</p>';
+  scan.types.forEach(t=>{
+    const rule=typeLibrary[t.key];
+    const section=document.createElement('section');
+    const title=document.createElement('h4');
+    title.textContent=rule.resolution+' · '+rule.device;
+    const stage=document.createElement('div');
+    stage.className='annot-stage';
+    stage.style.touchAction='none';
+    const count=document.createElement('p');
+    const clear=document.createElement('button');
+    clear.type='button';clear.className='btn';clear.textContent='清空本类型区域';
+    function redraw(){
+      stage.innerHTML='<div class="vessels" style="opacity:.28;pointer-events:none"></div>';
+      partialRegions[t.key].forEach(b=>{
+        const box=document.createElement('span');
+        box.className='phi';
+        Object.assign(box.style,{left:b.x+'%',top:b.y+'%',width:b.w+'%',height:b.h+'%',pointerEvents:'none'});
+        stage.append(box);
+      });
+      count.textContent='已框选 '+partialRegions[t.key].length+' 个区域';
+    }
+    let start=null;
+    stage.onpointerdown=event=>{
+      if(event.button!==0)return;
+      const r=stage.getBoundingClientRect();
+      start={x:(event.clientX-r.left)/r.width*100,y:(event.clientY-r.top)/r.height*100};
+      stage.setPointerCapture(event.pointerId);
+    };
+    stage.onpointerup=event=>{
+      if(!start)return;
+      const r=stage.getBoundingClientRect();
+      const x=Math.max(0,Math.min(100,(event.clientX-r.left)/r.width*100));
+      const y=Math.max(0,Math.min(100,(event.clientY-r.top)/r.height*100));
+      const box={x:Math.min(start.x,x),y:Math.min(start.y,y),w:Math.abs(x-start.x),h:Math.abs(y-start.y)};
+      start=null;
+      if(box.w<1||box.h<1)return;
+      partialRegions[t.key].push(box);redraw();
+      $('#maskChoiceError').textContent='';
+    };
+    stage.onpointercancel=()=>{start=null};
+    clear.onclick=()=>{partialRegions[t.key]=[];redraw()};
+    section.append(title,stage,count,clear);area.append(section);redraw();
+  });
+}
 $('#runMaskBtn').onclick=()=>{
-  const task=changeTasks.find(t=>t.id===currentChangeId);if(!task||task.stage!=='idle')return;
+  const task=changeTasks.find(t=>t.id===currentChangeId);
+  if(!task||task.stage!=='idle')return;
+  maskChoiceTaskId=task.id;maskChoiceTrigger=$('#runMaskBtn');
   const scan=scanBatches.find(s=>s.id===task.scanId);
-  const pending=scan.types.filter(t=>!typeLibrary[t.key]);
-  if(pending.length)return toast('请先完成全部类型标注','error');
-  task.stage='processing';task.progress=8;renderChangeTable();renderChangeDetail(task.id);toast('✓ 已按标注规则开始批量脱敏处理');
+  if(scan.types.some(t=>!typeLibrary[t.key]))return toast('请先完成全部类型标注','error');
+  partialRegions=Object.fromEntries(scan.types.map(t=>[t.key,[]]));
+  $('[name="maskMode"][value="full"]').checked=true;
+  $('#partialMaskConfig').hidden=true;
+  $('#maskChoiceError').textContent='';
+  renderPartialConfig();
+  $('#maskChoiceModal').classList.add('open');
+  $('#maskChoiceClose').focus();
+};
+$$('[name="maskMode"]').forEach(input=>input.onchange=()=>{
+  $('#partialMaskConfig').hidden=input.value!=='partial';
+  $('#maskChoiceError').textContent='';
+});
+$('#maskChoiceConfirm').onclick=()=>{
+  const task=changeTasks.find(t=>t.id===maskChoiceTaskId);
+  if(!task||task.stage!=='idle')return;
+  const scan=scanBatches.find(s=>s.id===task.scanId);
+  const mode=$('[name="maskMode"]:checked').value;
+  if(mode==='partial'&&scan.types.some(t=>!partialRegions[t.key].length)){
+    $('#maskChoiceError').textContent='请为每种影像类型至少框选一个局部区域。';return;
+  }
+  task.maskMode=mode;
+  task.rulesSnapshot=Object.fromEntries(scan.types.map(t=>{
+    const rule=JSON.parse(JSON.stringify(typeLibrary[t.key]));
+    if(mode==='partial'){rule.method='box';rule.boxes=partialRegions[t.key].map(b=>({...b}));}
+    return [t.key,rule];
+  }));
+  task.exportScheme=null;task.exportPath=null;
+  closeMaskChoice();
+  task.stage='processing';task.progress=8;renderChangeTable();renderChangeDetail(task.id);
+  toast('已开始'+maskModeLabel(task));
   const timer=setInterval(()=>{
     task.progress=Math.min(100,task.progress+Math.round(14+Math.random()*22));
     if(currentChangeId===task.id){$('#changePct').textContent=task.progress+'%';$('#changeBar').style.width=task.progress+'%';}
     if(task.progress>=100){
       clearInterval(timer);task.stage='done';task.progress=100;renderChangeTable();
       if(currentChangeId===task.id)renderChangeDetail(task.id);
-      toast('✓ 脱敏处理已完成，可查看前后对比并生成本地导出');
+      toast(maskModeLabel(task)+'已完成，可查看结果');
     }
   },500);
 };
@@ -688,8 +808,8 @@ $('#genExportBtn').onclick=()=>{
   const task=changeTasks.find(t=>t.id===currentChangeId);if(!task)return;
   if(task.stage!=='done')return toast('请先等待脱敏处理完成','error');
   if(!task.exportScheme)return toast('请先选择导出方案','error');
-  const format=$('#exportFormat').value;const schemeLabel=task.exportScheme==='research'?'内部科研使用':'对外提供-深度脱敏';
-  const path='/data/output/'+schemeLabel+'/'+task.id+'.'+format.toLowerCase();
+  const format=$('#exportFormat').value;const schemeLabel=task.exportScheme==='research'?'内部科研使用':'对外提供';
+  const path='/data/output/'+maskModeLabel(task)+'/'+schemeLabel+'/'+task.id+'.'+format.toLowerCase();
   task.exportPath=path;task.exportFormat=format;$('#exportPath').value=path;
   toast('✓ 已按"'+schemeLabel+'"方案生成本地导出');
 };

@@ -68,6 +68,14 @@
     .side-item[data-page="hospitals"],#page-hospitals{display:none!important}.hospital-directory{margin-top:18px}.hospital-directory .section-head{height:auto;min-height:53px;padding-top:12px;padding-bottom:12px}.hospital-directory .section-head>div{display:flex;align-items:center;gap:10px}.hospital-directory .data-table{min-width:760px}.hospital-directory .ingest-btn{font-size:12px;padding:5px 9px}
   </style>
 <style id="closure-v1-style">
+#page-datasets .filter-bar select{max-width:230px}
+#page-datasets td:nth-child(3),#page-datasets td:nth-child(4){white-space:normal;min-width:145px}
+#page-datasets td:nth-child(5){white-space:normal;min-width:170px}
+#page-datasets td:nth-child(7){white-space:normal;min-width:94px}
+#page-datasets td:nth-child(8){white-space:normal;min-width:194px}
+.dataset-license-terms{display:block;margin-top:3px;color:var(--muted);font-size:12px;line-height:1.55}
+#datasetEmpty{margin:0;padding:24px;color:var(--muted);text-align:center}
+
 /* closure-v1 */
 .closure-scope-note{margin:0 0 16px;padding:10px 14px;border:1px solid #cfe2ff;border-radius:6px;background:#f3f8ff;color:#315d89;font-size:12px}
 .closure-card{margin:0 0 18px;background:#fff;border:1px solid #e4eaf1;border-radius:8px;box-shadow:0 1px 2px #00000008;overflow:hidden}
@@ -139,7 +147,17 @@
       <section class="page" id="page-diseases"><div class="breadcrumb"><span>应用中心</span><b>›</b><span>疾病资源目录</span></div><div class="page-heading"><div><h1>疾病资源目录</h1><p>展示自采资源覆盖的 8 类慢病及并发症与 34 种眼病</p></div></div><div class="center-layout" style="grid-template-columns:260px 1fr"><div class="card tree"><div class="tree-group">慢病及其并发症 <span class="tag blue">8</span></div><div class="tree-item selected">糖尿病及其并发症 <span class="tag gray">18,420</span></div><div class="tree-item indent">1 型 / 2 型</div><div class="tree-item indent">糖尿病肾病</div><div class="tree-item indent">视网膜病变</div><div class="tree-item">高血压病 <span class="tag gray">9,280</span></div><div class="tree-item">慢性肾脏病 CKD <span class="tag gray">6,420</span></div><div class="tree-item">心脑血管疾病 <span class="tag gray">5,180</span></div><div class="tree-group">眼病 <span class="tag blue">34</span></div><div class="tree-item">青光眼 <span class="tag gray">8,631</span></div><div class="tree-item">白内障 <span class="tag gray">10,920</span></div><div class="tree-item">病理性近视</div><div class="tree-item">黄斑变性</div></div><div class="card table-wrap"><table class="data-table"><thead><tr><th>统一资源编码</th><th>疾病名称</th><th>资源类别</th><th>当前病例量</th><th>采集范围</th></tr></thead><tbody><tr><td>CHR-HYP</td><td><b>高血压病</b></td><td>慢病及其并发症</td><td>9,280</td><td>慢病病历与多模态影像</td></tr></tbody></table></div></div></section>
       <section class="page" id="page-quality"><div class="breadcrumb"><span>应用中心</span><b>›</b><span>数据质量控制</span></div><div class="page-heading"><div><h1>数据质量控制</h1><p>对已采集数据进行完整性、合规性与影像质量审查</p></div></div><div class="quality-cards"><div class="card quality-card"><span class="q-label">待审核病例</span><strong>1,248</strong><span class="q-note">例</span><div class="status-bar"><div class="progress"><i style="width:38%;background:#faad14"></i></div></div></div><div class="card quality-card"><span class="q-label">已通过</span><strong>45,820</strong><span class="q-note">例</span><div class="status-bar"><div class="progress"><i style="width:91%;background:#52c41a"></i></div></div></div><div class="card quality-card"><span class="q-label">退回修改</span><strong>1,510</strong><span class="q-note">例</span><div class="status-bar"><div class="progress"><i style="width:24%;background:#ff4d4f"></i></div></div></div><div class="card quality-card"><span class="q-label">退回率</span><strong>3.18%</strong><span class="q-note">阈值 5%</span><div class="status-bar"><div class="progress"><i style="width:64%;background:#1890ff"></i></div></div></div></div><div class="card table-wrap"><table class="data-table"><thead><tr><th>□</th><th>病例 ID</th><th>医院</th><th>疾病</th><th>影像数</th><th>完整度</th><th>合规校验</th><th>提交时间</th><th>操作</th></tr></thead><tbody><tr><td>□</td><td>TRH-2026-008421</td><td>北京同仁医院</td><td>糖尿病视网膜病变</td><td>6</td><td><span style="color:#389e0d">92%</span></td><td><span class="tag green">✓ 自动通过</span></td><td>08-28 08:41</td><td><button class="btn" style="padding:5px 10px">审核</button></td></tr><tr><td>□</td><td>XYE-2026-003188</td><td>湘雅二医院</td><td>青光眼</td><td>3</td><td><span style="color:#d48806">76%</span></td><td><span class="tag orange">! 待人工</span></td><td>08-28 08:36</td><td><button class="btn" style="padding:5px 10px">审核</button></td></tr><tr><td>□</td><td>SZE-2026-001920</td><td>深圳市眼科医院</td><td>白内障</td><td>2</td><td><span style="color:#cf1322">54%</span></td><td><span class="tag red">× 自动失败</span></td><td>08-28 08:20</td><td><button class="btn" style="padding:5px 10px">审核</button></td></tr></tbody></table><div class="pager"><span>共 1,248 条</span><div class="page-no"><button>‹</button><button class="active">1</button><button>2</button><button>3</button><button>›</button></div></div></div></section>
       <section class="page" id="page-public-dashboard"><div class="breadcrumb"><span>应用中心</span><b>›</b><span>眼病/慢病数据入库</span><b>›</b><span>公开数据资源采集</span><b>›</b><span>公开数据总览</span></div><div class="page-heading"><div><h1>公开数据总览</h1><p>53 个公开眼科数据集的资源规模、合规状态与处理进度</p></div><div class="heading-actions"><select><option>全部时间</option><option>近30天</option><option>近12个月</option></select><button class="btn" id="publicRefresh">↻ 刷新</button></div></div><div class="kpis public-kpis"><div class="card kpi"><div class="kpi-head"><span>数据集总数</span><span class="kpi-icon">▧</span></div><div class="kpi-value"><strong>53</strong><em>个</em></div><div class="trend">目标达成 100%</div></div><div class="card kpi"><div class="kpi-head"><span>总数据容量</span><span class="kpi-icon">◫</span></div><div class="kpi-value"><strong>260</strong><em>GB</em></div><div class="trend">Fundus 128G</div></div><div class="card kpi"><div class="kpi-head"><span>影像模态</span><span class="kpi-icon">◉</span></div><div class="kpi-value"><strong>3</strong><em>种</em></div><div class="trend">Fundus · OCT · FFA/OCTA</div></div><div class="card kpi"><div class="kpi-head"><span>覆盖疾病</span><span class="kpi-icon">◈</span></div><div class="kpi-value"><strong>5</strong><em>类</em></div><div class="trend">DR · AMD · 青光眼等</div></div><div class="card kpi"><div class="kpi-head"><span>任务类型</span><span class="kpi-icon">✦</span></div><div class="kpi-value"><strong>22</strong><em>类</em></div><div class="trend">分类 · 分割 · 检测</div></div><div class="card kpi"><div class="kpi-head"><span>合规率</span><span class="kpi-icon">✓</span></div><div class="kpi-value"><strong>100%</strong></div><div class="trend">53 / 53 核查通过</div></div></div><div class="triple-grid"><div class="card section-card"><div class="section-head"><h2>模态分布</h2><span class="sub">按容量</span></div><div class="section-body"><div class="ring-wrap"><div class="ring" style="width:150px;height:150px;background:conic-gradient(#1890ff 0 49%,#722ed1 49% 82%,#13c2c2 82% 100%)"><div class="ring-center"><strong>260GB</strong><span>总容量</span></div></div><div class="legend"><span><i class="dot" style="background:#1890ff"></i>Fundus 128G</span><span><i class="dot" style="background:#722ed1"></i>OCT 86G</span><span><i class="dot" style="background:#13c2c2"></i>FFA/OCTA 46G</span></div></div></div></div><div class="card section-card"><div class="section-head"><h2>疾病数据集分布</h2><span class="sub">53 个</span></div><div class="section-body"><div class="disease-list"><div class="disease-row"><span>糖网病 DR</span><div class="progress"><i style="width:92%"></i></div><span class="num">21</span></div><div class="disease-row"><span>青光眼</span><div class="progress"><i style="width:67%"></i></div><span class="num">14</span></div><div class="disease-row"><span>黄斑变性 AMD</span><div class="progress"><i style="width:52%"></i></div><span class="num">9</span></div><div class="disease-row"><span>白内障</span><div class="progress"><i style="width:36%"></i></div><span class="num">6</span></div><div class="disease-row"><span>其他</span><div class="progress"><i style="width:24%"></i></div><span class="num">3</span></div></div></div></div><div class="card section-card"><div class="section-head"><h2>数据来源</h2><span class="sub">国际 / 国内</span></div><div class="section-body"><div class="ring-wrap"><div class="ring" style="width:150px;height:150px;background:conic-gradient(#13c2c2 0 68%,#91d5ff 68% 100%)"><div class="ring-center"><strong>68%</strong><span>国际来源</span></div></div><div class="legend"><span><i class="dot" style="background:#13c2c2"></i>国际 36 个</span><span><i class="dot" style="background:#91d5ff"></i>国内 17 个</span></div></div></div></div></div><div class="card section-card" style="margin-bottom:18px"><div class="section-head"><h2>公开数据处理流水线</h2><span class="sub">四阶段标准化处理</span></div><div class="section-body"><div class="pipeline"><div class="pipe-step" data-page-jump="compliance"><div class="pipe-no">1</div><h3>数据获取与产权确认</h3><p>53 / 53 已完成</p><div class="progress"><i style="width:100%;background:#52c41a"></i></div></div><div class="pipe-step" data-page-jump="downloads"><div class="pipe-no">2</div><h3>下载与格式转换</h3><p>53 / 53 已完成</p><div class="progress"><i style="width:100%;background:#52c41a"></i></div></div><div class="pipe-step" data-page-jump="processing"><div class="pipe-no">3</div><h3>再加工与价值提取</h3><p>38 / 53 · 72%</p><div class="progress"><i style="width:72%"></i></div></div><div class="pipe-step" data-page-jump="alignment"><div class="pipe-no">4</div><h3>与自采数据对齐融合</h3><p>15 / 53 · 28%</p><div class="progress"><i style="width:28%;background:#faad14"></i></div></div></div></div></div><div class="grid-half"><div class="card section-card"><div class="section-head"><h2>22 类任务类型</h2><button class="mini-action">查看全部 ›</button></div><div class="section-body"><div class="tag-cloud"><span class="task-tag">图像分类 18</span><span class="task-tag">病灶分割 13</span><span class="task-tag">目标检测 11</span><span class="task-tag">疾病分级 16</span><span class="task-tag">血管分割 8</span><span class="task-tag">视盘定位 7</span><span class="task-tag">多模态配准 5</span><span class="task-tag">生成增强 4</span><span class="task-tag">图像回归 6</span><span class="task-tag">病灶定位 9</span><span class="task-tag">关键点检测 5</span><span class="task-tag">图像配准 6</span><span class="task-tag">图像生成 4</span><span class="task-tag">图像去噪 3</span><span class="task-tag">超分辨率 3</span><span class="task-tag">域适应 5</span><span class="task-tag">异常检测 7</span><span class="task-tag">疾病预测 8</span><span class="task-tag">风险分层 6</span><span class="task-tag">视觉问答 2</span><span class="task-tag">报告生成 3</span><span class="task-tag">多标签识别 10</span></div></div></div><div class="card section-card"><div class="section-head"><h2>最新处理动态</h2><span class="sub">实时更新</span></div><div class="section-body"><div class="activity-list"><div class="activity-item"><span class="activity-time">09:16</span><span class="activity-copy"><b>IDRiD</b> 标签映射 v3 完成</span><span class="tag green">完成</span></div><div class="activity-item"><span class="activity-time">08:52</span><span class="activity-copy"><b>EyePACS</b> 自动标注任务启动</span><span class="tag blue">进行中</span></div><div class="activity-item"><span class="activity-time">08:31</span><span class="activity-copy"><b>REFUGE</b> 与自采编码对齐</span><span class="tag orange">28%</span></div></div></div></div></div></section>
-      <section class="page" id="page-datasets"><div class="breadcrumb"><span>应用中心</span><b>›</b><span>公开数据资源采集</span><b>›</b><span>数据集资源库</span></div><div class="page-heading"><div><h1>数据集资源库</h1><p>53 个公开眼科数据集的统一检索与处理入口</p></div></div><div class="filter-bar"><div class="search"><span>⌕</span><input placeholder="搜索数据集名称或机构" /></div><select><option>全部模态</option><option>Fundus</option><option>OCT</option><option>FFA/OCTA</option></select><select><option>全部疾病</option><option>DR</option><option>AMD</option><option>青光眼</option></select><select><option>全部任务</option><option>图像分类</option><option>病灶分割</option></select><select><option>全部状态</option><option>已对齐</option><option>已清洗</option></select><button class="btn btn-primary">查询</button><button class="btn">重置</button></div><div class="card table-wrap"><table class="data-table"><thead><tr><th>□</th><th>数据集名称</th><th>模态</th><th>疾病</th><th>任务类型</th><th>样本量 / 容量</th><th>标注情况</th><th>许可协议</th><th>处理状态</th><th>操作</th></tr></thead><tbody><tr><td>□</td><td><b>EyePACS</b><br><small style="color:#8c8c8c">Kaggle / EyePACS</small></td><td><span class="tag blue">Fundus</span></td><td>DR</td><td>图像分类 · 分级</td><td>88,702 / 68GB</td><td><span class="tag green">全标注</span></td><td>CC BY-NC</td><td><div class="mini-flow"><i class="done"></i><i class="done"></i><i class="doing"></i><i></i></div></td><td><button class="link-btn dataset-detail">详情</button><button class="link-btn">清洗</button></td></tr><tr><td>□</td><td><b>IDRiD</b><br><small style="color:#8c8c8c">Indian Diabetic Retinopathy</small></td><td><span class="tag blue">Fundus</span></td><td>DR</td><td>病灶分割 · 分级</td><td>516 / 2.8GB</td><td><span class="tag green">全标注</span></td><td>CC BY 4.0</td><td><div class="mini-flow"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i></div></td><td><button class="link-btn dataset-detail">详情</button><button class="link-btn">对齐</button></td></tr><tr><td>□</td><td><b>REFUGE</b><br><small style="color:#8c8c8c">MICCAI Challenge</small></td><td><span class="tag blue">Fundus</span></td><td>青光眼</td><td>图像分类 · 病灶分割</td><td>1,200 / 5.4GB</td><td><span class="tag blue">部分标注</span></td><td>学术共享</td><td><div class="mini-flow"><i class="done"></i><i class="done"></i><i class="done"></i><i class="doing"></i></div></td><td><button class="link-btn dataset-detail">详情</button><button class="link-btn">对齐</button></td></tr><tr><td>□</td><td><b>OCT2017</b><br><small style="color:#8c8c8c">UCSD</small></td><td><span class="tag" style="background:#f9f0ff;color:#722ed1">OCT</span></td><td>AMD</td><td>图像分类</td><td>84,495 / 32GB</td><td><span class="tag green">全标注</span></td><td>CC BY-NC-SA</td><td><div class="mini-flow"><i class="done"></i><i class="done"></i><i class="doing"></i><i></i></div></td><td><button class="link-btn dataset-detail">详情</button><button class="link-btn">清洗</button></td></tr></tbody></table><div class="pager"><span>共 53 条</span><select style="padding:5px;min-width:80px"><option>10 条/页</option><option>20 条/页</option></select><div class="page-no"><button>‹</button><button class="active">1</button><button>2</button><button>3</button><button>›</button></div></div></div></section>
+      <section class="page" id="page-datasets"><div class="breadcrumb"><span>应用中心</span><b>›</b><span>公开数据资源采集</span><b>›</b><span>数据集资源库</span></div><div class="page-heading"><div><h1>数据集资源库</h1><p>检索已通过来源审核、许可条款已明确的公开眼科数据集</p></div></div><div class="filter-bar">
+        <div class="search"><span>⌕</span><input id="datasetSearch" placeholder="搜索数据集名称或机构" aria-label="搜索数据集名称或机构"></div>
+        <select id="datasetModalityFilter" aria-label="模态"></select>
+        <select id="datasetDiseaseFilter" aria-label="疾病"></select>
+        <select id="datasetTaskFilter" aria-label="任务类型"></select>
+        <select id="datasetStatusFilter" aria-label="处理状态"><option value="">全部状态</option><option value="converted">待清洗</option><option value="cleaning">清洗中</option><option value="label-review">待标签复核</option><option value="alignment-ready">待对齐</option><option value="fused">已融合</option></select>
+        <button class="btn btn-primary" type="button" id="datasetQuery">查询</button><button class="btn" type="button" id="datasetReset">重置</button>
+      </div><div class="card table-wrap"><table class="data-table"><thead><tr><th>□</th><th>数据集名称</th><th>模态</th><th>疾病</th><th>任务类型</th><th>样本量 / 容量</th><th>数据合规性</th><th>可再利用性（许可协议）</th><th>处理状态</th><th>操作</th></tr></thead><tbody><tr><td>□</td><td><b>EyePACS</b><br><small style="color:#8c8c8c">Kaggle / EyePACS</small></td><td><span class="tag blue">Fundus</span></td><td>DR</td><td>图像分类 · 分级</td><td>88,702 / 68GB</td><td></td><td></td><td><div class="mini-flow"><i class="done"></i><i class="done"></i><i class="doing"></i><i></i></div></td><td><button class="link-btn dataset-detail">详情</button><button class="link-btn">清洗</button></td></tr><tr><td>□</td><td><b>IDRiD</b><br><small style="color:#8c8c8c">Indian Diabetic Retinopathy</small></td><td><span class="tag blue">Fundus</span></td><td>DR</td><td>病灶分割 · 分级</td><td>516 / 2.8GB</td><td></td><td></td><td><div class="mini-flow"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i></div></td><td><button class="link-btn dataset-detail">详情</button><button class="link-btn">对齐</button></td></tr><tr><td>□</td><td><b>REFUGE</b><br><small style="color:#8c8c8c">MICCAI Challenge</small></td><td><span class="tag blue">Fundus</span></td><td>青光眼</td><td>图像分类 · 病灶分割</td><td>1,200 / 5.4GB</td><td></td><td></td><td><div class="mini-flow"><i class="done"></i><i class="done"></i><i class="done"></i><i class="doing"></i></div></td><td><button class="link-btn dataset-detail">详情</button><button class="link-btn">对齐</button></td></tr><tr><td>□</td><td><b>OCT2017</b><br><small style="color:#8c8c8c">UCSD</small></td><td><span class="tag" style="background:#f9f0ff;color:#722ed1">OCT</span></td><td>AMD</td><td>图像分类</td><td>84,495 / 32GB</td><td></td><td></td><td><div class="mini-flow"><i class="done"></i><i class="done"></i><i class="doing"></i><i></i></div></td><td><button class="link-btn dataset-detail">详情</button><button class="link-btn">清洗</button></td></tr></tbody></table>
+        <p id="datasetEmpty" hidden>暂无符合条件的数据集</p>
+        <div class="pager"><span id="datasetCount" aria-live="polite"></span><select id="datasetPageSize" aria-label="每页条数"><option value="10">10 条/页</option><option value="20">20 条/页</option></select><div class="page-no"></div></div>
+      </div></section>
       <section class="page" id="page-compliance"><div class="breadcrumb"><span>应用中心</span><b>›</b><span>公开数据资源采集</span><b>›</b><span>数据来源登记与合规审核</span></div><div class="page-heading"><div><h1>数据来源登记与合规审核</h1><p>管理公开数据来源、产权确认与许可协议核查</p></div><button class="btn btn-primary" id="newSource">＋ 登记新数据集来源</button></div><div class="quality-cards"><div class="card quality-card"><span class="q-label">已核查</span><strong>53</strong><span class="q-note">全部数据集</span></div><div class="card quality-card"><span class="q-label">核查通过</span><strong style="color:#52c41a">53</strong><span class="q-note">合规率 100%</span></div><div class="card quality-card"><span class="q-label">待补充材料</span><strong>0</strong><span class="q-note">无需处理</span></div><div class="card quality-card"><span class="q-label">不通过</span><strong>0</strong><span class="q-note">风险阻断</span></div></div><div class="center-layout" style="grid-template-columns:1fr 280px"><div class="card table-wrap"><table class="data-table"><thead><tr><th>数据集</th><th>官方来源</th><th>许可协议</th><th>再分发</th><th>商业使用</th><th>核查状态</th><th>核查人</th><th>日期</th><th>操作</th></tr></thead><tbody><tr><td>IDRiD</td><td>IEEE Dataport</td><td>CC BY 4.0</td><td style="color:#52c41a">✓ 允许</td><td style="color:#52c41a">✓ 允许</td><td><span class="tag green">✓ 已通过</span></td><td>周敏</td><td>2026-07-18</td><td><button class="link-btn">查看</button></td></tr><tr><td>EyePACS</td><td>Kaggle</td><td>CC BY-NC</td><td style="color:#52c41a">✓ 允许</td><td style="color:#ff4d4f">⊘ 禁止</td><td><span class="tag green">✓ 已通过</span></td><td>陈立</td><td>2026-07-12</td><td><button class="link-btn">查看</button></td></tr><tr><td>REFUGE</td><td>MICCAI</td><td>学术共享</td><td style="color:#ff4d4f">⊘ 限制</td><td style="color:#ff4d4f">⊘ 禁止</td><td><span class="tag green">✓ 已通过</span></td><td>周敏</td><td>2026-06-28</td><td><button class="link-btn">查看</button></td></tr></tbody></table></div><div><div class="card license-card"><h3>CC BY 4.0</h3><p style="color:#52c41a">✓ 允许修改与再分发</p><p>要求署名原作者</p></div><div class="card license-card"><h3>CC BY-NC</h3><p style="color:#52c41a">✓ 学术用途使用</p><p style="color:#ff4d4f">⊘ 禁止商业使用</p></div><div class="card license-card"><h3>学术共享协议</h3><p style="color:#52c41a">✓ 科研与教学</p><p style="color:#ff4d4f">⊘ 不得二次分发</p></div></div></div></section>
       <section class="page" id="page-downloads"><div class="breadcrumb"><span>应用中心</span><b>›</b><span>公开数据资源采集</span><b>›</b><span>下载与格式转换</span></div><div class="page-heading"><div><h1>下载与格式转换</h1><p>管理下载任务、完整性校验与统一格式输出</p></div><div class="heading-actions"><button class="btn">全部校验</button><button class="btn">＋ 新增转换规则</button></div></div><div class="card section-card" style="margin-bottom:18px"><div class="section-head"><h2>下载任务中心</h2><span class="tag blue">3 个任务进行中</span></div><div><div class="download-row"><b>EyePACS</b><div class="progress"><i style="width:78%"></i></div><span>78% · 53GB</span><span>42.6 MB/s</span><span class="tag blue">下载中</span></div><div class="download-row"><b>OCT2017</b><div class="progress"><i style="width:100%;background:#52c41a"></i></div><span>100% · 32GB</span><span>SHA256 ✓</span><span class="tag green">已完成</span></div><div class="download-row"><b>DRIVE</b><div class="progress"><i style="width:41%;background:#faad14"></i></div><span>41% · 1.2GB</span><span>18.2 MB/s</span><span class="tag orange">下载中</span></div></div></div><div class="card section-card"><div class="section-head"><h2>格式转换流水线</h2><button class="mini-action">统一输出规范 ›</button></div><div class="section-body"><div class="flow-banner" style="margin-bottom:18px"><span class="flow-node">源数据</span><span class="flow-arrow">→</span><span class="flow-node">完整性校验</span><span class="flow-arrow">→</span><span class="flow-node">格式转换</span><span class="flow-arrow">→</span><span class="flow-node" style="border-color:#52c41a;color:#389e0d">标准化输出</span></div><div class="table-wrap"><table class="data-table"><thead><tr><th>规则名称</th><th>源格式</th><th>目标格式</th><th>进度</th><th>转出数量</th><th>状态</th><th>操作</th></tr></thead><tbody><tr><td>Fundus 标准转换 v2</td><td>JPEG / TIFF</td><td>PNG + JSON</td><td><div class="progress" style="width:150px"><i style="width:82%"></i></div></td><td>72,806</td><td><span class="tag blue">执行中</span></td><td><button class="link-btn">暂停</button></td></tr><tr><td>OCT 无损转换</td><td>DICOM / MAT</td><td>NPY</td><td><div class="progress" style="width:150px"><i style="width:100%;background:#52c41a"></i></div></td><td>84,495</td><td><span class="tag green">已完成</span></td><td><button class="link-btn">重跑</button></td></tr></tbody></table></div></div></div></section>
       <section class="page" id="page-processing"><div class="breadcrumb"><span>应用中心</span><b>›</b><span>公开数据资源采集</span><b>›</b><span>再加工与价值提取</span></div><div class="page-heading"><div><h1>再加工与价值提取</h1><p>完成数据清洗、标签标准化、自动标注补全与价值分析</p></div><div class="heading-actions"></div></div><div class="card section-card"><div class="section-body"><div class="tabs"><button class="tab active">数据清洗</button><button class="tab">标签映射</button><button class="tab">自动标注补全</button><button class="tab">价值提取分析</button></div><div class="quality-cards"><div class="card quality-card"><span class="q-label">待清洗</span><strong>15</strong><span class="q-note">个数据集</span></div><div class="card quality-card"><span class="q-label">清洗中</span><strong style="color:#1890ff">8</strong><span class="q-note">实时任务</span></div><div class="card quality-card"><span class="q-label">已完成</span><strong style="color:#52c41a">30</strong><span class="q-note">质量达标</span></div><div class="card quality-card"><span class="q-label">分辨率统一</span><strong>1,204</strong><span class="q-note">张</span></div></div><div class="table-wrap"><table class="data-table"><thead><tr><th>数据集</th><th>清洗项</th><th>清洗前 / 后</th><th>质量评分</th><th>进度</th><th>状态</th><th>操作</th></tr></thead><tbody><tr><td><b>EyePACS</b></td><td><span class="tag blue">分辨率统一</span> <span class="tag blue">标签映射</span></td><td>88,702 / 88,702</td><td style="color:#faad14">★★★★☆ 4.2</td><td><div class="progress" style="width:140px"><i style="width:72%"></i></div></td><td><span class="tag blue">进行中</span></td><td><button class="link-btn">详情</button></td></tr><tr><td><b>IDRiD</b></td><td><span class="tag green">分辨率统一</span></td><td>516 / 516</td><td style="color:#52c41a">★★★★★ 4.8</td><td><div class="progress" style="width:140px"><i style="width:100%;background:#52c41a"></i></div></td><td><span class="tag green">已完成</span></td><td><button class="link-btn">报告</button></td></tr><tr><td><b>REFUGE</b></td><td><span class="tag blue">任务维度标准化</span> <span class="tag blue">标签映射</span></td><td>1,200 / 1,200</td><td style="color:#faad14">★★★★☆ 4.4</td><td><div class="progress" style="width:140px"><i style="width:86%"></i></div></td><td><span class="tag blue">进行中</span></td><td><button class="link-btn">详情</button></td></tr></tbody></table></div></div></div></section>
@@ -267,7 +285,7 @@
     else if(name==='全部完整性校验'){document.querySelectorAll('#page-downloads .download-row[data-state="downloaded"]').forEach(r=>{r.dataset.state='verified';r.children[3].textContent='SHA256 ✓';r.lastElementChild.innerHTML='<span class="tag green">已校验</span>'});showToast('✓ 所有已下载任务完成完整性校验')}
     else if(name==='新增转换规则'){const dataset=document.getElementById('conversionDataset')?.value,rule=document.getElementById('conversionName')?.value||'标准转换 v2';document.querySelector('#page-downloads .data-table tbody').insertAdjacentHTML('afterbegin',`<tr data-state="ready" data-dataset="${dataset}"><td>${rule}</td><td>源格式</td><td>PNG + JSON</td><td><div class="progress" style="width:150px"><i style="width:0%"></i></div></td><td>0</td><td><span class="tag gray">待执行</span></td><td><button class="link-btn" onclick="activeConversionRow=this.closest('tr');openAction('执行格式转换')">执行</button></td></tr>`);goPage('downloads');showToast('✓ 转换规则已保存，下一步执行转换')}
     else if(name==='执行格式转换'){if(activeConversionRow){activeConversionRow.dataset.state='running';activeConversionRow.children[5].innerHTML='<span class="tag blue">执行中</span>';activeConversionRow.lastElementChild.innerHTML='<button class="link-btn" onclick="activeConversionRow=this.closest(\'tr\');openAction(\'完成格式转换\')">完成</button>'}showToast('✓ 格式转换已启动，处理日志持续记录')}
-    else if(name==='完成格式转换'){if(activeConversionRow){activeConversionRow.dataset.state='converted';activeConversionRow.querySelector('.progress i').style.width='100%';activeConversionRow.querySelector('.progress i').style.background='#52c41a';activeConversionRow.children[5].innerHTML='<span class="tag green">已完成</span>';activeConversionRow.lastElementChild.innerHTML='<button class="link-btn">查看记录</button>';const dataset=activeConversionRow.dataset.dataset;let found=false;document.querySelectorAll('#page-datasets tbody tr').forEach(r=>{if(rowText(r,1).includes(dataset)){r.dataset.stage='converted';found=true;const op=r.querySelectorAll('.link-btn')[1];if(op){op.textContent='清洗';op.onclick=()=>{activeDatasetRow=r;openAction('创建数据清洗任务')}}}});if(!found)document.querySelector('#page-datasets tbody').insertAdjacentHTML('afterbegin',`<tr data-stage="converted" data-dataset="${dataset}"><td>□</td><td><b>${dataset}</b><br><small style="color:#8c8c8c">新审批公开来源</small></td><td><span class="tag blue">Fundus</span></td><td>待临床映射</td><td>图像分类 · 病灶分割</td><td>待统计</td><td><span class="tag orange">待清洗</span></td><td>已审批许可</td><td><div class="mini-flow"><i class="done"></i><i class="done"></i><i class="done"></i><i></i></div></td><td><button class="link-btn" onclick="activeDatasetRow=this.closest('tr');showDatasetDrawer(activeDatasetRow)">详情</button><button class="link-btn" onclick="activeDatasetRow=this.closest('tr');openAction('创建数据清洗任务')">清洗</button></td></tr>`)}showToast('✓ 格式转换完成，数据集已进入资源库并开放清洗')}
+    else if(name==='完成格式转换'){if(activeConversionRow){activeConversionRow.dataset.state='converted';activeConversionRow.querySelector('.progress i').style.width='100%';activeConversionRow.querySelector('.progress i').style.background='#52c41a';activeConversionRow.children[5].innerHTML='<span class="tag green">已完成</span>';activeConversionRow.lastElementChild.innerHTML='<button class="link-btn">查看记录</button>';const dataset=activeConversionRow.dataset.dataset;let found=false;document.querySelectorAll('#page-datasets tbody tr').forEach(r=>{if(rowText(r,1).includes(dataset)){r.dataset.stage='converted';found=true;const op=r.querySelectorAll('.link-btn')[1];if(op){op.textContent='清洗';op.onclick=()=>{activeDatasetRow=r;openAction('创建数据清洗任务')}}}});if(!found)document.querySelector('#page-datasets tbody').insertAdjacentHTML('afterbegin',`<tr data-stage="converted" data-dataset="${dataset}"><td>□</td><td><b>${dataset}</b><br><small style="color:#8c8c8c">新审批公开来源</small></td><td><span class="tag blue">Fundus</span></td><td>待临床映射</td><td>图像分类 · 病灶分割</td><td>待统计</td><td></td><td></td><td><div class="mini-flow"><i class="done"></i><i class="done"></i><i class="done"></i><i></i></div></td><td><button class="link-btn" onclick="activeDatasetRow=this.closest('tr');showDatasetDrawer(activeDatasetRow)">详情</button><button class="link-btn" onclick="activeDatasetRow=this.closest('tr');openAction('创建数据清洗任务')">清洗</button></td></tr>`)}showToast('✓ 格式转换完成，数据集已进入资源库并开放清洗')}
     else if(name==='创建数据清洗任务'){const dataset=activeDatasetRow?.querySelector('b')?.textContent||'新清洗任务',cleanItems=Array.from(actionBody.querySelectorAll('#cleanItems input:checked')).map(i=>i.parentElement.textContent.trim());document.querySelector('#page-processing tbody').insertAdjacentHTML('afterbegin',`<tr data-state="queued" data-dataset="${dataset}"><td><b>${dataset}</b></td><td>${cleanItems.map(t=>`<span class="tag blue">${t}</span>`).join(' ')||'待配置'}</td><td>待统计</td><td>待评分</td><td><div class="progress" style="width:140px"><i style="width:0%"></i></div></td><td><span class="tag gray">排队中</span></td><td><button class="link-btn" onclick="activeProcessingRow=this.closest('tr');openAction('开始清洗任务')">开始</button></td></tr>`);if(activeDatasetRow)activeDatasetRow.dataset.stage='cleaning';goPage('processing');showToast('✓ 清洗任务已创建，下一步启动任务')}
     else if(name==='开始清洗任务'){if(activeProcessingRow){activeProcessingRow.dataset.state='running';activeProcessingRow.children[5].innerHTML='<span class="tag blue">进行中</span>';activeProcessingRow.querySelector('.progress i').style.width='72%';activeProcessingRow.lastElementChild.innerHTML='<button class="link-btn" onclick="activeProcessingRow=this.closest(\'tr\');openAction(\'完成清洗任务\')">完成</button>'}showToast('✓ 清洗任务已启动')}
     else if(name==='完成清洗任务'){if(activeProcessingRow){activeProcessingRow.dataset.state='cleaned';activeProcessingRow.children[3].textContent='★★★★★ 4.8';activeProcessingRow.children[5].innerHTML='<span class="tag green">已完成</span>';activeProcessingRow.querySelector('.progress i').style.width='100%';activeProcessingRow.lastElementChild.innerHTML='<button class="link-btn">报告</button>';const dataset=activeProcessingRow.dataset.dataset;document.querySelectorAll('#page-datasets tbody tr').forEach(r=>{if(rowText(r,1).includes(dataset)){r.dataset.stage='cleaned';const op=r.querySelectorAll('.link-btn')[1];if(op){op.textContent='对齐';op.onclick=()=>{activeDatasetRow=r;openAction('创建数据对齐任务')}}}})}showToast('✓ 清洗完成并达标，已开放对齐融合')}
@@ -317,7 +335,14 @@
   const dashboardTargets=['hospitals','cases','images','diseases'];document.querySelectorAll('#page-dashboard .kpi').forEach((x,i)=>x.onclick=()=>goPage(dashboardTargets[i]));document.querySelectorAll('#page-public-dashboard .kpi').forEach(x=>x.onclick=()=>goPage('datasets'));
   function setDrawer(title,html){drawer.classList.remove('image-record-drawer');drawer.querySelector('.drawer-head h3').textContent=title;drawer.querySelector('.drawer-body').innerHTML=html;drawer.classList.add('open');overlay.classList.add('open')}
   function showHospitalDrawer(row){activeHospitalRow=row;const centerNames=(row.dataset.centers||'').split('|').filter(Boolean);setDrawer('医院详情',`<h2 style="font-size:20px;margin:12px 0 2px">${rowText(row,2)}</h2><p style="color:var(--muted);margin:0">${rowText(row,3)} · ${rowText(row,4)}</p><div class="detail-grid"><div class="detail-item"><label>采集中心</label><b>${rowText(row,5)} 个</b></div><div class="detail-item"><label>累计病例</label><b>${rowText(row,6)} 例</b></div><div class="detail-item"><label>累计影像</label><b>${rowText(row,7)} 张</b></div><div class="detail-item"><label>接入时间</label><b>${rowText(row,8)}</b></div></div>${centerNames.length?'<h3 style="font-size:14px;margin:26px 0 11px">采集中心</h3><div class="tag-cloud">'+centerNames.map(c=>`<span class="task-tag">${c}</span>`).join('')+'</div>':''}<button class="btn btn-primary" id="drawerHospitalAction" style="margin-top:24px;width:100%;justify-content:center">编辑医院信息</button>`);document.getElementById('drawerHospitalAction').onclick=()=>{closeDrawer();openAction('编辑医院信息')}}
-  function showDatasetDrawer(row){activeDatasetRow=row;const name=row.querySelector('b')?.textContent||rowText(row,1),stage=row.dataset.stage,stageText={converted:'已完成格式转换',cleaning:'清洗中',cleaned:'已完成清洗',aligning:'对齐中',aligned:'已完成对齐'}[stage]||'待处理';setDrawer('公开数据集详情',`<span class="tag blue">${rowText(row,2)}</span><h2 style="font-size:20px;margin:12px 0 2px">${name}</h2><p style="color:var(--muted);margin:0">${rowText(row,3)} · ${rowText(row,4)}</p><div class="detail-grid"><div class="detail-item"><label>样本量 / 容量</label><b>${rowText(row,5)}</b></div><div class="detail-item"><label>标注情况</label><b>${rowText(row,6)}</b></div><div class="detail-item"><label>许可协议</label><b>${rowText(row,7)}</b></div><div class="detail-item"><label>处理状态</label><b>${stageText}</b></div></div><div class="record-status"><span>来源合规 → 下载校验 → 格式转换 → 清洗 → 对齐融合</span></div><button class="btn btn-primary" id="drawerDatasetAction" style="margin-top:24px;width:100%;justify-content:center">${stage==='aligned'?'查看统一索引':stage==='cleaned'?'创建对齐任务':stage==='converted'?'创建清洗任务':'查看处理进度'}</button>`);document.getElementById('drawerDatasetAction').onclick=()=>{closeDrawer();if(stage==='aligned')goPage('alignment');else if(stage==='cleaned')openAction('创建数据对齐任务');else if(stage==='converted')openAction('创建数据清洗任务');else goPage(stage==='cleaning'?'processing':'alignment')}}
+  function datasetComplianceDetail(row){
+    return `<div class="detail-item"><label>数据合规性</label>${row.cells[6].innerHTML}</div>`;
+  }
+  function datasetReuseDetail(row){
+    return `<div class="detail-item full-row"><label>可再利用性（许可协议）</label>${row.cells[7].innerHTML}</div>`;
+  }
+  function showDatasetDrawer(row){
+    activeDatasetRow=row;const name=row.querySelector('b')?.textContent||rowText(row,1),stage=row.dataset.stage,stageText={converted:'已完成格式转换',cleaning:'清洗中',cleaned:'已完成清洗',aligning:'对齐中',aligned:'已完成对齐'}[stage]||'待处理';setDrawer('公开数据集详情',`<span class="tag blue">${rowText(row,2)}</span><h2 style="font-size:20px;margin:12px 0 2px">${name}</h2><p style="color:var(--muted);margin:0">${rowText(row,3)} · ${rowText(row,4)}</p><div class="detail-grid"><div class="detail-item"><label>样本量 / 容量</label><b>${rowText(row,5)}</b></div><div class="detail-item"><label>处理状态</label><b>${stageText}</b></div>${datasetComplianceDetail(row)}${datasetReuseDetail(row)}</div><div class="record-status"><span>来源合规 → 下载校验 → 格式转换 → 清洗 → 对齐融合</span></div><button class="btn btn-primary" id="drawerDatasetAction" style="margin-top:24px;width:100%;justify-content:center">${stage==='aligned'?'查看统一索引':stage==='cleaned'?'创建对齐任务':stage==='converted'?'创建清洗任务':'查看处理进度'}</button>`);document.getElementById('drawerDatasetAction').onclick=()=>{closeDrawer();if(stage==='aligned')goPage('alignment');else if(stage==='cleaned')openAction('创建数据对齐任务');else if(stage==='converted')openAction('创建数据清洗任务');else goPage(stage==='cleaning'?'processing':'alignment')}}
   function showImageDrawer(card){activeImageCard=card;const status=card.dataset.imageStatus||'approved',modality=card.dataset.modality||card.querySelector('.thumb')?.textContent.trim(),caseId=card.dataset.case||'未关联';setDrawer('医学影像原始记录',`<div class="thumb ${card.querySelector('.thumb')?.classList[1]||'oct'}" style="height:190px;border-radius:6px">${modality}</div><span class="tag ${status==='approved'?'green':status==='returned'?'red':'orange'}" style="margin-top:14px">${status==='approved'?'质检通过':status==='unlinked'?'待关联病历':status==='qc'?'待影像质检':'退回重传'}</span><h2 style="font-size:20px;margin:12px 0 2px">${card.querySelector('b')?.textContent}</h2><p style="color:var(--muted);margin:0">${card.dataset.hospital||card.querySelector('small')?.textContent}</p><div class="detail-grid"><div class="detail-item"><label>影像模态</label><b>${modality}</b></div><div class="detail-item"><label>关联病历</label><b>${caseId}</b></div><div class="detail-item"><label>原始格式</label><b>DICOM / PNG</b></div><div class="detail-item"><label>脱敏校验</label><b style="color:#52c41a">已通过</b></div><div class="detail-item"><label>文件完整性</label><b style="color:#52c41a">SHA256 ✓</b></div><div class="detail-item"><label>处理状态</label><b>${status==='approved'?'已计入资源库':'尚未计入标准资源'}</b></div></div><button class="btn btn-primary" id="drawerImageAction" style="margin-top:24px;width:100%;justify-content:center">${status==='unlinked'?'关联病历':status==='qc'?'开始影像质检':status==='returned'?'重新上传':'编辑影像元数据'}</button>`);document.getElementById('drawerImageAction').onclick=()=>{closeDrawer();openAction(status==='unlinked'?'关联影像病历':status==='qc'?'影像质检审核':status==='returned'?'上传影像':'编辑影像元数据')}}
   document.querySelectorAll('#page-hospitals tbody tr').forEach(row=>{const b=row.querySelector('.detail-btn');if(b)b.onclick=()=>showHospitalDrawer(row)});
   document.querySelector('#page-hospitals tbody').addEventListener('click',e=>{const b=e.target.closest('.detail-btn');if(b)showHospitalDrawer(b.closest('tr'))});
@@ -345,7 +370,6 @@
   };
   const saveCaseButton=Array.from(document.querySelectorAll('#page-cases button')).find(b=>b.textContent.trim()==='保存草稿');if(saveCaseButton)saveCaseButton.onclick=()=>{casePanel.dataset.status='draft';showToast('✓ 病历草稿已保存，尚未进入质控队列')};casePanel.dataset.status='draft';
   const hospitalBar=document.querySelector('#page-hospitals .filter-bar'),hospitalButtons=hospitalBar.querySelectorAll('button');hospitalButtons[0].onclick=()=>{const q=hospitalBar.querySelector('input').value.trim(),sels=hospitalBar.querySelectorAll('select');document.querySelectorAll('#page-hospitals tbody tr').forEach(r=>{const status=r.dataset.compliance||'';r.style.display=(!q||rowText(r,2).includes(q))&&(sels[0].selectedIndex===0||rowText(r,3)===sels[0].value)&&(sels[1].selectedIndex===0||rowText(r,4)===sels[1].value)&&(sels[2].selectedIndex===0||(sels[2].value==='已接入'?status==='approved':sels[2].value==='待接入'?status==='pending':status==='suspended'))?'':'none'});showToast('✓ 医院列表已按名称、区域、等级和状态筛选')};hospitalButtons[1].onclick=()=>{hospitalBar.querySelector('input').value='';hospitalBar.querySelectorAll('select').forEach(s=>s.selectedIndex=0);document.querySelectorAll('#page-hospitals tbody tr').forEach(r=>r.style.display='');showToast('✓ 医院筛选条件已重置')};
-  const datasetBar=document.querySelector('#page-datasets .filter-bar'),datasetButtons=datasetBar.querySelectorAll('button');datasetButtons[0].onclick=()=>{const q=datasetBar.querySelector('input').value.trim(),sels=datasetBar.querySelectorAll('select');document.querySelectorAll('#page-datasets tbody tr').forEach(r=>{const text=r.textContent;r.style.display=(!q||text.includes(q))&&Array.from(sels).every(s=>s.selectedIndex===0||text.includes(s.value.replace('全部','')))?'':'none'});showToast('✓ 数据集已按模态、疾病、任务和处理状态筛选')};datasetButtons[1].onclick=()=>{datasetBar.querySelector('input').value='';datasetBar.querySelectorAll('select').forEach(s=>s.selectedIndex=0);document.querySelectorAll('#page-datasets tbody tr').forEach(r=>r.style.display='');showToast('✓ 数据集筛选条件已重置')};
   const imageBar=document.querySelector('#page-images .filter-bar'),imageFilter=imageBar.querySelector('button');imageFilter.onclick=()=>{const sels=imageBar.querySelectorAll('select'),hospital=sels[0].selectedIndex?sels[0].value:'',type=sels[2].selectedIndex?sels[2].value:'';document.querySelectorAll('#page-images .image-card').forEach(c=>{const text=c.textContent+(c.dataset.hospital||'')+(c.dataset.modality||'');c.style.display=(!hospital||text.includes(hospital.replace('北京','')))&&(!type||text.includes(type))?'':'none'});showToast('✓ 影像库已按医院、疾病和模态筛选')};
   document.querySelector('#page-processing').addEventListener('click',e=>{const b=e.target.closest('.link-btn');if(!b||b.onclick)return;activeProcessingRow=b.closest('tr');if(b.textContent.trim()==='报告')openAction('查看清洗报告');else if(b.textContent.trim()==='详情')openAction('查看清洗任务详情')});
   document.querySelector('#page-downloads').addEventListener('click',e=>{const b=e.target.closest('.link-btn');if(!b||b.onclick)return;if(b.textContent.trim()==='查看记录')openAction('统一输出规范')});
@@ -433,7 +457,6 @@
   // 看板下钻携带筛选条件。
   document.querySelectorAll('#page-dashboard .map-tag').forEach(tag=>tag.onclick=()=>{goPage('hospitals');const region=tag.textContent.replace(/[0-9]/g,'').trim(),select=hospitalBar.querySelectorAll('select')[0];select.value=region;hospitalButtons[0].click()});
   document.querySelectorAll('#page-dashboard .disease-row').forEach(row=>row.onclick=()=>{const name=row.querySelector('.name').textContent.trim(),mapped=name.includes('白内障')?'白内障':name.includes('黄斑')?'年龄相关性黄斑变性':name;goPage('diseases');renderDisease(mapped)});
-  document.querySelectorAll('#page-public-dashboard .task-tag').forEach(tag=>tag.onclick=()=>{goPage('datasets');const task=tag.textContent.replace(/[0-9]/g,'').trim(),taskSelect=datasetBar.querySelectorAll('select')[2],simple=task.includes('分割')?'病灶分割':task.includes('分类')||task.includes('分级')?'图像分类':task;if(!Array.from(taskSelect.options).some(option=>option.value===simple))taskSelect.add(new Option(simple,simple));taskSelect.value=simple;datasetButtons[0].click()});
 
   // 病历页签保留各自草稿，并补齐年龄、就诊类型、伦理编号与 BMI 自动计算。
   const casePage=document.getElementById('page-cases'),caseTabs=casePage.querySelector('.tabs'),caseFormPanel=casePage.querySelector('.form-panel'),caseDrafts={};
@@ -500,13 +523,79 @@
   }
 </script>
 <script>
-  document.querySelectorAll('#page-datasets tbody td:nth-child(5),#page-public-dashboard .trend').forEach(cell=>{
+  document.querySelectorAll('#page-public-dashboard .trend').forEach(cell=>{
     cell.textContent=cell.textContent.replace(/分类和分割/g,'图像分类和病灶分割').replace(/分类\s*[·、和/]\s*分割/g,'图像分类 · 病灶分割');
   });
-  const datasetDiseaseSelect=document.querySelector('#page-datasets .filter-bar select:nth-of-type(2)');
-  if(datasetDiseaseSelect&&!Array.from(datasetDiseaseSelect.options).some(option=>option.value==='白内障'))datasetDiseaseSelect.add(new Option('白内障','白内障'));
   const datasetBody=document.querySelector('#page-datasets tbody');
-  if(datasetBody&&!Array.from(datasetBody.rows).some(row=>row.textContent.includes('白内障数据集'))){datasetBody.insertAdjacentHTML('beforeend','<tr data-stage="converted"><td>□</td><td><b> cataract Fundus Dataset</b><br><small style="color:#8c8c8c">公开眼科白内障影像数据集</small></td><td><span class="tag blue">Fundus</span></td><td>白内障</td><td>图像分类</td><td>3,200 / 1.6GB</td><td><span class="tag green">全标注</span></td><td>CC BY 4.0</td><td><div class="mini-flow"><i class="done"></i><i class="done"></i><i class="doing"></i><i></i></div></td><td><button class="link-btn dataset-detail">详情</button><button class="link-btn">清洗</button></td></tr>');}
+  if(datasetBody&&!Array.from(datasetBody.rows).some(row=>row.textContent.includes('白内障数据集'))){datasetBody.insertAdjacentHTML('beforeend','<tr data-stage="converted"><td>□</td><td><b> cataract Fundus Dataset</b><br><small style="color:#8c8c8c">公开眼科白内障影像数据集</small></td><td><span class="tag blue">Fundus</span></td><td>白内障</td><td>图像分类</td><td>3,200 / 1.6GB</td><td></td><td></td><td><div class="mini-flow"><i class="done"></i><i class="done"></i><i class="doing"></i><i></i></div></td><td><button class="link-btn dataset-detail">详情</button><button class="link-btn">清洗</button></td></tr>');}
+  const datasetModalities = {
+    Fundus: '彩色眼底照相（Fundus）', OCT: '光学相干断层扫描（OCT）',
+    FFA: '眼底荧光造影（FFA）', OCTA: '光学相干断层血管成像（OCTA）'
+  };
+  const datasetDiseases = {
+    DR: '糖尿病视网膜病变（DR）', AMD: '年龄相关性黄斑变性（AMD）', 青光眼: '青光眼', 白内障: '白内障'
+  };
+  const datasetTasks = [
+    '眼底图像质量评价', '血管分割', '视杯视盘分割', '视杯视盘定位', '多疾病联合分级',
+    '病理性近视病灶分割', '病理性近视分级', '黄斑中心凹定位', '病灶检测', '青光眼分级',
+    '老年黄斑病变分级', '糖尿病视网膜病灶分割', '糖尿病视网膜病变分级',
+    '黄斑中心凹无血管区分割', '视网膜血管分割', '巩膜突定位', '开闭角分类', '视网膜层分割'
+  ];
+  const datasetRowTasks = {
+    EyePACS: ['糖尿病视网膜病变分级'],
+    IDRiD: ['糖尿病视网膜病灶分割', '糖尿病视网膜病变分级', '视杯视盘定位', '黄斑中心凹定位'],
+    REFUGE: ['视杯视盘分割', '青光眼分级'],
+    OCT2017: ['多疾病联合分级']
+  };
+
+  const datasetLicenseTerms = new Map([
+    ['CC BY 4.0', '允许商用 · 允许二次加工。须署名、注明来源及改动。'],
+    ['CC BY-NC', '仅限非商业用途 · 允许二次加工。须署名、注明来源及改动。'],
+    ['CC BY-NC-SA', '仅限非商业用途 · 允许二次加工。须署名、注明来源及改动，分享改编后数据须沿用同一许可。']
+  ]);
+  function showVerifiedDatasetRights(row, source) {
+    if (source?.dataset.status !== 'approved') return false;
+    const license = rowText(source,2,'');
+    if (!license || ['其他','待核查','待核实'].includes(license)) return false;
+
+    const commercial = rowText(source,4).replace(/^[✓⊘]\s*/, '');
+    const redistribution = rowText(source,3).replace(/^[✓⊘]\s*/, '');
+    const recordedTerms = [
+      {允许:'允许商用', 禁止:'禁止商用'}[commercial],
+      {允许:'允许再分发', 限制:'再分发受限', 禁止:'禁止再分发'}[redistribution]
+    ].filter(Boolean).join(' · ');
+    const summary = datasetLicenseTerms.get(license) || recordedTerms;
+    if (!summary) return false;
+
+    row.cells[6].innerHTML = '<span class="tag green">合规</span>';
+    const licenseName = document.createElement('b');
+    licenseName.textContent = license;
+    const terms = document.createElement('small');
+    terms.className = 'dataset-license-terms';
+    terms.textContent = summary;
+    row.cells[7].replaceChildren(licenseName, terms);
+    return true;
+  }
+
+  function setDatasetClassification(row, modality, diseases, tasks) {
+    row.dataset.modality = modality;
+    row.dataset.diseases = diseases.join('|');
+    row.dataset.tasks = tasks.join('|');
+    const modalityTag = row.cells[2].querySelector('.tag');
+    modalityTag.textContent = datasetModalities[modality];
+    row.cells[3].textContent = diseases.map(disease => datasetDiseases[disease]).join(' · ') || '—';
+    row.cells[4].textContent = tasks.join(' · ') || '待分类';
+  }
+
+  for (const row of datasetBody.rows) {
+    const name = row.cells[1].querySelector('b').textContent.trim();
+    setDatasetClassification(row, row.cells[2].textContent.trim(), [row.cells[3].textContent.trim()], datasetRowTasks[name] || []);
+    if (name.startsWith('cataract')) {
+      row.cells[9].children[0].onclick = () => showDatasetDrawer(row);
+      row.cells[9].children[1].onclick = () => {activeDatasetRow=row;openAction('创建数据清洗任务');};
+    }
+  }
+
 </script>
 <script>
 (() => {
@@ -834,34 +923,105 @@
 
   function updateDatasetStates() {
     const rows=all('#page-datasets tbody tr');
-    const states=['cleaning','fused','label-review','converted','converted'];
-    rows.forEach((row,index)=>{
-      const standardState=states[index]||'converted';
+    const states={EyePACS:'cleaning',IDRiD:'fused',REFUGE:'label-review'};
+    rows.forEach(row=>{
+      const datasetName=one('b',row)?.textContent.trim();
+      const standardState=datasetName==='NEW-EYE-DEMO' ? state.processingStage : states[datasetName]||'converted';
       row.dataset.standardState=standardState;
-      row.setAttribute('data-standard-state',standardState);
       const flow=one('.mini-flow',row);
       if(flow)flow.setAttribute('aria-label',standardState);
     });
-    const demo=rows.find(row=>row.textContent.includes('NEW-EYE-DEMO'));
-    if(demo)demo.dataset.standardState=state.processingStage;
   }
   function installDatasetFiltering() {
-    updateDatasetStates();
-    const host=page('datasets');if(!host)return;
-    const bar=one('.filter-bar',host);const buttons=all('button',bar);const selects=all('select',bar);
-    if(selects[3]){
-      selects[3].innerHTML='<option value="">全部状态</option><option value="converted">待清洗</option><option value="cleaning">清洗中</option><option value="label-review">待标签复核</option><option value="alignment-ready">待对齐</option><option value="fused">已融合</option>';
+    const host=page('datasets');
+    const sourceBody=one('#page-compliance .data-table tbody');
+    const search=one('#datasetSearch',host);
+    const modalityFilter=one('#datasetModalityFilter',host);
+    const diseaseFilter=one('#datasetDiseaseFilter',host);
+    const taskFilter=one('#datasetTaskFilter',host);
+    const statusFilter=one('#datasetStatusFilter',host);
+    const pageSize=one('#datasetPageSize',host);
+    const pager=one('.page-no',host);
+    modalityFilter.add(new Option('全部模态',''));
+    Object.entries(datasetModalities).forEach(([value,label])=>modalityFilter.add(new Option(label,value)));
+    diseaseFilter.add(new Option('全部疾病',''));
+    Object.entries(datasetDiseases).forEach(([value,label])=>diseaseFilter.add(new Option(label,value)));
+    taskFilter.add(new Option('全部任务',''));
+    datasetTasks.forEach(task=>taskFilter.add(new Option(task,task)));
+
+    let currentPage=1;
+    let filters={query:'',modality:'',disease:'',task:'',status:''};
+    function renderDatasetPage(){
+      updateDatasetStates();
+      const sourceRecords=new Map();
+      for(const source of sourceBody.rows){
+        const name=rowText(source,0).toLowerCase();
+        if(!sourceRecords.has(name))sourceRecords.set(name,source);
+      }
+      const {query,modality,disease,task,status}=filters;
+      const rows=Array.from(datasetBody.rows);
+      const matching=rows.filter(row=>{
+        const name=row.cells[1].querySelector('b').textContent.trim().toLowerCase();
+        if(!showVerifiedDatasetRights(row,sourceRecords.get(name)))return false;
+        if(!row.hasAttribute('data-modality')){
+          const code=row.cells[2].textContent.trim();
+          const knownDisease=row.cells[3].textContent.trim();
+          setDatasetClassification(row,code,datasetDiseases[knownDisease]?[knownDisease]:[],[]);
+        }
+        return (!query||row.cells[1].textContent.toLowerCase().includes(query))
+          && (!modality||row.dataset.modality===modality)
+          && (!disease||row.dataset.diseases.split('|').includes(disease))
+          && (!task||row.dataset.tasks.split('|').includes(task))
+          && (!status||row.dataset.standardState===status);
+      });
+      const size=Number(pageSize.value);
+      const pages=Math.ceil(matching.length/size);
+      currentPage=Math.min(currentPage,Math.max(1,pages));
+      const start=(currentPage-1)*size;
+      const visible=new Set(matching.slice(start,start+size));
+      rows.forEach(row=>{row.hidden=!visible.has(row);});
+      one('#datasetCount',host).textContent=`共 ${matching.length} 条`;
+      one('#datasetEmpty',host).hidden=matching.length!==0;
+      pager.replaceChildren();
+      if(!pages)return;
+
+      const addPageButton=(label,target,disabled=false,active=false)=>{
+        const button=document.createElement('button');
+        button.type='button';
+        button.textContent=label;
+        button.disabled=disabled;
+        if(active){button.classList.add('active');button.setAttribute('aria-current','page');}
+        button.onclick=()=>{currentPage=target;renderDatasetPage();};
+        pager.append(button);
+      };
+      addPageButton('‹',currentPage-1,currentPage===1);
+      for(let n=1;n<=pages;n++)addPageButton(String(n),n,false,n===currentPage);
+      addPageButton('›',currentPage+1,currentPage===pages);
     }
-    if(buttons[0])buttons[0].onclick=()=>{
-      const query=one('input',bar)?.value.trim()||'';const [modality,disease,task,status]=selects.map(select=>select.value);
-      all('tbody tr',host).forEach(row=>{const text=row.textContent;const visible=(!query||text.includes(query))&&(!modality||text.includes(modality))&&(!disease||text.includes(disease))&&(!task||text.includes(task))&&(!status||row.dataset.standardState===status);row.style.display=visible?'':'none';});
-      toast('已按规范状态和精确任务筛选');
+    function applyFilters(){
+      filters={query:search.value.trim().toLowerCase(),modality:modalityFilter.value,disease:diseaseFilter.value,task:taskFilter.value,status:statusFilter.value};
+      currentPage=1;
+      renderDatasetPage();
+    }
+    one('#datasetQuery',host).onclick=applyFilters;
+    search.addEventListener('keydown',event=>{if(event.key==='Enter')applyFilters();});
+    one('#datasetReset',host).onclick=()=>{
+      search.value='';
+      [modalityFilter,diseaseFilter,taskFilter,statusFilter].forEach(select=>{select.value='';});
+      applyFilters();
     };
-    if(buttons[1])buttons[1].onclick=()=>{one('input',bar).value='';selects.forEach(select=>select.selectedIndex=0);all('tbody tr',host).forEach(row=>row.style.display='');};
-    all('#page-public-dashboard .task-tag').forEach(tag=>tag.onclick=()=>{
-      const exact=tag.textContent.replace(/\s*\d+\s*$/,'').trim();closureGoPage('datasets');
-      const taskSelect=all('select',bar)[2];if(!Array.from(taskSelect.options).some(option=>option.value===exact))taskSelect.add(new Option(exact,exact));taskSelect.value=exact;buttons[0]?.click();
+    pageSize.onchange=()=>{currentPage=1;renderDatasetPage();};
+    new MutationObserver(renderDatasetPage).observe(datasetBody,{childList:true});
+    new MutationObserver(renderDatasetPage).observe(sourceBody,{
+      childList:true, characterData:true, subtree:true, attributes:true, attributeFilter:['data-status']
     });
+    all('#page-public-dashboard .task-tag').forEach(tag=>tag.onclick=()=>{
+      const exact=tag.textContent.replace(/\s*\d+\s*$/,'').trim();
+      closureGoPage('datasets');
+      taskFilter.value=datasetTasks.includes(exact)?exact:'';
+      applyFilters();
+    });
+    renderDatasetPage();
   }
 
   function addScopeNotes() {
@@ -881,7 +1041,7 @@
     renderProcessingFlow();
     renderAlignmentFlow();
     renderFailureResult();
-    installDatasetFiltering();
+    updateDatasetStates();
     addScopeNotes();
   }
   const params = new URLSearchParams(location.search);
@@ -891,6 +1051,7 @@
     state.alignmentRemaining = 0;
   }
   renderAll();
+  installDatasetFiltering();
   const initialPage = params.get('page');
   if (initialPage && page(initialPage)) closureGoPage(initialPage);
 })();
